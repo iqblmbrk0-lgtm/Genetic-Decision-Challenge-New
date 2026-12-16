@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENETIC DECISION CHALLENGE: Petualangan Mengungkap Rahasia Genetika</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        lab: {
+                            bg: '#070b19',
+                            panel: '#0f172a',
+                            purple: '#7c3aed',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-dark: #070b19;
+            --purple-neon: #7c3aed;
+            --cyan-neon: #06b6d4;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.16) 0%, transparent 40%),
+                linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Glassmorphism Futuristic Panels */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover:not(.locked-card) {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.65);
+            box-shadow: 0 12px 30px rgba(6, 182, 212, 0.2), 0 0 18px rgba(124, 58, 237, 0.25);
+        }
+
+        /* Neon Glows & Buttons */
+        .neon-text-cyan {
+            text-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+        }
+        .neon-text-purple {
+            text-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-futuristic {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-futuristic:hover:not(:disabled) {
+            filter: brightness(1.12);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.55);
+            transform: translateY(-1px);
+        }
+        .btn-futuristic:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+            box-shadow: none;
+        }
+
+        /* Floating & DNA Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Interactive Draggable / Selectable Chip */
+        .drag-chip {
+            cursor: grab;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+        .drag-chip.selected-chip {
+            border-color: #06b6d4 !important;
+            background: rgba(6, 182, 212, 0.25) !important;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+            transform: scale(1.03);
+        }
+
+        .drop-zone {
+            transition: all 0.2s ease;
+        }
+        .drop-zone.drag-over {
+            border-color: #06b6d4 !important;
+            background: rgba(6, 182, 212, 0.16) !important;
+            box-shadow: inset 0 0 20px rgba(6, 182, 212, 0.25);
+        }
+
+        /* Print Styles for Digital Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-printable, #certificate-printable * {
+                visibility: visible;
+            }
+            #certificate-printable {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: auto;
+                background: #070b19 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border: 4px solid #06b6d4 !important;
+                margin: 0 !important;
+                padding: 32px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-cyan-500/20 px-4 py-3 no-print">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Home Button -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-dna text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-sm sm:text-base tracking-wider text-white group-hover:text-cyan-300 transition">
+                        GENETIC DECISION <span class="text-cyan-400">CHALLENGE</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Laboratorium Simulasi & Eksplorasi Genetika</p>
+                </div>
+            </button>
+
+            <!-- Researcher Status & Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="nav-researcher-badge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-purple-500/30 text-xs">
+                    <i class="fa-solid fa-user-astronaut text-purple-400"></i>
+                    <span class="text-slate-400">Peneliti:</span>
+                    <span id="nav-player-name" class="font-semibold text-cyan-300">Kandidat Peneliti</span>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-cyan-500/30 text-xs">
+                    <i class="fa-solid fa-atom text-cyan-400"></i>
+                    <span class="text-slate-400 hidden sm:inline">Total Skor:</span>
+                    <span id="nav-total-score" class="font-display font-bold text-cyan-300">0</span>
+                </div>
+
+                <button onclick="openTutorialModal()" title="Petunjuk Bermain" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-cyan-300 transition">
+                    <i class="fa-solid fa-circle-question"></i>
+                </button>
+
+                <button id="btn-sound-toggle" onclick="toggleSound()" title="Suara Efek Lab" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-cyan-300 transition">
+                    <i id="icon-sound" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Viewport -->
+    <main id="app-container" class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        <!-- Views will be rendered dynamically here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-4 px-4 text-center text-xs text-slate-500 no-print">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><i class="fa-solid fa-microscope text-cyan-500 mr-1"></i> GENETIC DECISION CHALLENGE — Media Pembelajaran Interaktif Biologi (Genetika)</p>
+            <p class="text-slate-400">Progres tersimpan otomatis di perangkat Anda</p>
+        </div>
+    </footer>
+
+    <!-- Tutorial Modal -->
+    <div id="modal-tutorial" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 border border-cyan-500/40 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                        <i class="fa-solid fa-book-open-reader text-lg"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-lg text-white">PROTOKOL LABORATORIUM (PETUNJUK)</h2>
+                </div>
+                <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-purple-500/30 flex gap-3">
+                    <span class="font-display font-bold text-purple-400 text-base">01</span>
+                    <div>
+                        <h3 class="font-bold text-white mb-1">Identitas Peneliti & Progres Berurutan</h3>
+                        <p>Masukkan nama Anda pada halaman utama. Terdapat <strong>6 Misi Genetika</strong> yang terbuka secara berurutan setelah misi sebelumnya berhasil diselesaikan.</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30 flex gap-3">
+                    <span class="font-display font-bold text-cyan-400 text-base">02</span>
+                    <div>
+                        <h3 class="font-bold text-white mb-1">Wajib Eksplorasi Materi (Genetic Learning Zone)</h3>
+                        <p>Sebelum tombol <strong>MULAI CHALLENGE</strong> aktif, Anda wajib membaca modul pembelajaran hingga bagian bawah atau mencentang konfirmasi pemahaman konsep.</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-purple-500/30 flex gap-3">
+                    <span class="font-display font-bold text-purple-400 text-base">03</span>
+                    <div>
+                        <h3 class="font-display font-bold text-white mb-1">Variasi Tantangan Interaktif & Bonus Analisis</h3>
+                        <p>Setiap level menyajikan 3–4 jenis tantangan berbeda (menjodohkan, drag-and-drop/klik-kategori, tabel Punnett, pelabelan kromosom, urutan proses, serta studi kasus analisis dengan <strong>Poin Bonus</strong>).</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30 flex gap-3">
+                    <span class="font-display font-bold text-cyan-400 text-base">04</span>
+                    <div>
+                        <h3 class="font-bold text-white mb-1">Predikat & Sertifikat Digital</h3>
+                        <p>Selesaikan seluruh 6 misi untuk membuka halaman hasil akhir dan mengunduh/mencetak <strong>Sertifikat Peneliti Genetika</strong> resmi dengan predikat pencapaian Anda.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeTutorialModal()" class="btn-futuristic px-6 py-2.5 rounded-xl font-semibold text-white text-sm">
+                    Siap Bereksperimen!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation / Alert Modal (No native alert/confirm) -->
+    <div id="modal-dialog" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-6 border border-cyan-500/40 shadow-2xl">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="dialog-icon" class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="dialog-title" class="font-display font-bold text-base text-white">Konfirmasi Sistem</h3>
+            </div>
+            <p id="dialog-message" class="text-sm text-slate-300 mb-6 leading-relaxed"></p>
+            <div id="dialog-actions" class="flex justify-end gap-3"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. WEB AUDIO API SYNTHESIZER (FUTURISTIC LAB SOUND EFFECTS)
+           ========================================================================== */
+        const SoundFX = {
+            enabled: true,
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+            playTone(freq, type, duration, vol = 0.12, delay = 0) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) {}
+            },
+            click() {
+                this.playTone(620, 'sine', 0.08, 0.08);
+            },
+            correct() {
+                this.playTone(523.25, 'triangle', 0.14, 0.14, 0);
+                this.playTone(659.25, 'triangle', 0.14, 0.14, 0.09);
+                this.playTone(783.99, 'sine', 0.25, 0.16, 0.18);
+            },
+            wrong() {
+                this.playTone(240, 'sawtooth', 0.18, 0.11, 0);
+                this.playTone(185, 'sawtooth', 0.28, 0.11, 0.14);
+            },
+            levelUp() {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, idx) => {
+                    this.playTone(n, 'sine', 0.25, 0.15, idx * 0.1);
+                });
+            }
+        };
+
+        function toggleSound() {
+            SoundFX.enabled = !SoundFX.enabled;
+            const icon = document.getElementById('icon-sound');
+            if (SoundFX.enabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                SoundFX.click();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+            }
+        }
+
+        /* ==========================================================================
+           2. GAME CURRICULUM DATA (6 LEVELS: LEARNING ZONE + CHALLENGE ZONE)
+           ========================================================================== */
+        const LEVELS_DATA = [
+            /* -------------------- LEVEL 1 -------------------- */
+            {
+                id: 1,
+                code: "MISI 01",
+                title: "MENGENAL DUNIA GENETIKA",
+                subtitle: "Fondasi Molekuler: Sel, Kromosom, DNA, Gen, Genotipe & Fenotipe",
+                icon: "fa-dna",
+                badgeName: "DNA Decoder",
+                badgeIcon: "fa-dna",
+                objectives: [
+                    "Menjelaskan pengertian genetika serta peran materi genetik dalam pewarisan sifat.",
+                    "Mengurutkan hierarki organisasi materi genetik dari sel hingga gen.",
+                    "Membedakan konsep genotipe (susunan gen) dan fenotipe (sifat yang tampak)."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Apa Itu Genetika & Hierarki Materi Genetik?",
+                            content: `<p class="mb-3"><strong class="text-cyan-300">Genetika</strong> adalah cabang ilmu biologi yang mempelajari bagaimana sifat-sifat makhluk hidup diwariskan dari induk (parental) kepada keturunannya (filial) serta variasi yang menyertainya.</p>
+                            <p class="mb-3">Di dalam tubuh makhluk hidup eukariotik, materi genetik tersusun secara rapi dalam hierarki dari ukuran terbesar hingga terkecil:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 my-3 text-center">
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-purple-500/40">
+                                    <div class="text-xs text-purple-400 font-bold">1. INTI SEL (NUKLEUS)</div>
+                                    <div class="text-xs text-slate-300 mt-1">Pusat kendali sel yang menyimpan kromosom</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40">
+                                    <div class="text-xs text-cyan-400 font-bold">2. KROMOSOM</div>
+                                    <div class="text-xs text-slate-300 mt-1">Benang kromatin yang memadat saat sel membelah</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-purple-500/40">
+                                    <div class="text-xs text-purple-400 font-bold">3. DNA</div>
+                                    <div class="text-xs text-slate-300 mt-1">Makromolekul heliks ganda pembawa informasi genetik</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40">
+                                    <div class="text-xs text-cyan-400 font-bold">4. GEN</div>
+                                    <div class="text-xs text-slate-300 mt-1">Segmen fungsional DNA pengode protein/sifat tertentu</div>
+                                </div>
+                            </div>`
+                        },
+                        {
+                            heading: "2. Genotipe vs Fenotipe",
+                            content: `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-purple-950/30 border border-purple-500/40">
+                                    <h4 class="font-bold text-purple-300 mb-1"><i class="fa-solid fa-code mr-1.5"></i>GENOTIPE (Kode Internal)</h4>
+                                    <p class="text-sm text-slate-300">Susunan gen atau kombinasi alel yang dimiliki individu dan tidak tampak langsung dari luar. Biasanya ditulis dengan simbol huruf, misalnya <code class="text-cyan-300 font-bold">AA</code>, <code class="text-cyan-300 font-bold">Aa</code>, atau <code class="text-cyan-300 font-bold">bb</code>.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/40">
+                                    <h4 class="font-bold text-cyan-300 mb-1"><i class="fa-solid fa-eye mr-1.5"></i>FENOTIPE (Ekspresi Tampak)</h4>
+                                    <p class="text-sm text-slate-300">Sifat fisik, fisiologis, atau perilaku yang tampak dan dapat diamati sebagai hasil interaksi genotipe dengan lingkungan. Contoh: <em>rambut keriting, biji bulat, kulit sawo matang, golongan darah A</em>.</p>
+                                </div>
+                            </div>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30">
+                            <p class="text-xs text-cyan-400 font-display uppercase tracking-wider mb-2 text-center">Diagram Visual: Dari Sel Menuju Gen</p>
+                            <svg viewBox="0 0 720 180" class="w-full h-auto max-h-48 mx-auto">
+                                <!-- Cell -->
+                                <circle cx="85" cy="90" r="65" fill="rgba(124,58,237,0.18)" stroke="#7c3aed" stroke-width="2.5"/>
+                                <circle cx="85" cy="90" r="30" fill="rgba(6,182,212,0.28)" stroke="#06b6d4" stroke-width="2"/>
+                                <text x="85" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="bold">Sel & Nukleus</text>
+                                
+                                <!-- Arrow 1 -->
+                                <path d="M160 90 L205 90" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <polygon points="205,85 215,90 205,95" fill="#06b6d4"/>
+
+                                <!-- Chromosome X -->
+                                <g transform="translate(265, 90)">
+                                    <path d="M-22,-48 C-8,-20 -8,20 -22,48" stroke="#a855f7" stroke-width="11" stroke-linecap="round" fill="none"/>
+                                    <path d="M22,-48 C8,-20 8,20 22,48" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" fill="none"/>
+                                    <circle cx="0" cy="0" r="7" fill="#f8fafc"/>
+                                </g>
+                                <text x="265" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="bold">Kromosom</text>
+
+                                <!-- Arrow 2 -->
+                                <path d="M315 90 L360 90" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <polygon points="360,85 370,90 360,95" fill="#06b6d4"/>
+
+                                <!-- DNA Double Helix -->
+                                <g transform="translate(445, 90)">
+                                    <path d="M-60,-25 Q-30,25 0,-25 T60,-25" stroke="#06b6d4" stroke-width="4" fill="none"/>
+                                    <path d="M-60,25 Q-30,-25 0,25 T60,25" stroke="#a855f7" stroke-width="4" fill="none"/>
+                                    <line x1="-45" y1="-12" x2="-45" y2="12" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="-15" y1="-12" x2="-15" y2="12" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="15" y1="-12" x2="15" y2="12" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="45" y1="-12" x2="45" y2="12" stroke="#94a3b8" stroke-width="2"/>
+                                </g>
+                                <text x="445" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="bold">Untai DNA</text>
+
+                                <!-- Arrow 3 -->
+                                <path d="M520 90 L565 90" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <polygon points="565,85 575,90 565,95" fill="#06b6d4"/>
+
+                                <!-- Gene Segment -->
+                                <rect x="585" y="55" width="115" height="70" rx="10" fill="rgba(6,182,212,0.15)" stroke="#22d3ee" stroke-width="2"/>
+                                <text x="642" y="85" fill="#22d3ee" font-size="13" text-anchor="middle" font-weight="bold">GEN (A-T-G-C)</text>
+                                <text x="642" y="105" fill="#cbd5e1" font-size="10" text-anchor="middle">Segmen Pengode Sifat</text>
+                                <text x="642" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="bold">Gen Fungsional</text>
+                            </svg>
+                        </div>
+                    `,
+                    application: "Dalam kehidupan sehari-hari, dua tanaman mangga dapat memiliki <strong>genotipe</strong> yang sama untuk rasa manis (MM), namun pohon yang mendapat cukup sinar matahari dan pupuk menghasilkan buah jauh lebih manis (<strong>fenotipe</strong> dipengaruhi interaksi gen + lingkungan).",
+                    summary: "Urutan organisasi materi genetik dari besar ke kecil adalah: Sel → Nukleus → Kromosom → DNA → Gen. Genotipe adalah susunan gen internal, sedangkan fenotipe adalah sifat fisik/fisiologis yang tampak."
+                },
+                challenges: [
+                    {
+                        type: "mcq_svg",
+                        points: 30,
+                        isBonus: false,
+                        question: "Perhatikan struktur organisasi materi genetik pada diagram laboratorium di bawah ini. Bagian berlabel [X] yang merupakan segmen spesifik pada molekul heliks ganda untuk mengodekan protein pembentuk warna kelopak bunga adalah...",
+                        svg: `<svg viewBox="0 0 420 110" class="w-full max-w-md mx-auto bg-slate-950/90 rounded-xl p-2 border border-cyan-500/30">
+                            <path d="M20,30 Q60,80 100,30 T180,30 T260,30 T340,30 T400,30" stroke="#06b6d4" stroke-width="3.5" fill="none"/>
+                            <path d="M20,80 Q60,30 100,80 T180,80 T260,80 T340,80 T400,80" stroke="#8b5cf6" stroke-width="3.5" fill="none"/>
+                            <rect x="175" y="15" width="90" height="80" rx="8" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="2" stroke-dasharray="4 2"/>
+                            <text x="220" y="59" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle">[ X ]</text>
+                        </svg>`,
+                        options: [
+                            "Nukleolus, karena mengatur pembelahan sel secara langsung",
+                            "Gen, karena merupakan unit fungsional terkecil pada DNA yang mengodekan sifat tertentu",
+                            "Sentromer, karena menjadi tempat melekatnya benang spindel",
+                            "Fenotipe, karena langsung terlihat oleh mata telanjang"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Tepat! Bagian [X] menunjukkan segmen spesifik pada rantai DNA yang disebut <strong>Gen</strong>. Gen membawa instruksi kode genetik (urutan basa nitrogen) untuk menyintesis protein tertentu."
+                    },
+                    {
+                        type: "matching",
+                        points: 35,
+                        isBonus: false,
+                        question: "Hubungkan setiap istilah dasar genetika di kolom kiri dengan deskripsi ilmiahnya di kolom kanan!",
+                        pairs: [
+                            { left: "Kromosom", right: "Struktur padat hasil pilinan benang kromatin di dalam inti sel saat pembelahan" },
+                            { left: "DNA", right: "Molekul rantai ganda berpilin (double helix) yang menyimpan cetak biru genetik" },
+                            { left: "Genotipe", right: "Komposisi pasangan alel dalam individu yang disimbolkan huruf (misal Bb)" },
+                            { left: "Fenotipe", right: "Karakteristik yang tampak seperti warna bunga ungu atau bentuk biji keriput" }
+                        ],
+                        explanation: "Kromosom adalah wadah padat pembawa DNA; DNA adalah molekul pembawa informasi; Genotipe adalah susunan gen internal; dan Fenotipe adalah sifat yang terekspresi keluar."
+                    },
+                    {
+                        type: "categorize",
+                        points: 35,
+                        isBonus: true,
+                        question: "Analisis Data Sampel: Kelompokkan 6 kartu hasil observasi peneliti berikut ke dalam kategori GENOTIPE atau FENOTIPE!",
+                        categories: [
+                            { id: "genotipe", label: "GENOTIPE (Susunan Gen)", icon: "fa-code", color: "purple" },
+                            { id: "fenotipe", label: "FENOTIPE (Sifat Tampak)", icon: "fa-eye", color: "cyan" }
+                        ],
+                        items: [
+                            { id: "i1", text: "Alel homozigot dominan (MM)", category: "genotipe" },
+                            { id: "i2", text: "Bentuk biji kacang bulat", category: "fenotipe" },
+                            { id: "i3", text: "Kombinasi gen heterozigot (BbKk)", category: "genotipe" },
+                            { id: "i4", text: "Golongan darah AB", category: "fenotipe" },
+                            { id: "i5", text: "Pasangan alel resesif (tt)", category: "genotipe" },
+                            { id: "i6", text: "Batang tanaman tinggi 180 cm", category: "fenotipe" }
+                        ],
+                        explanation: "Kode huruf seperti MM, BbKk, dan tt merepresentasikan susunan alel pada lokus kromosom (<strong>Genotipe</strong>), sedangkan sifat yang diamati/diukur seperti biji bulat, golongan darah AB, dan tinggi batang adalah <strong>Fenotipe</strong>."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 2 -------------------- */
+            {
+                id: 2,
+                code: "MISI 02",
+                title: "RAHASIA PEWARISAN SIFAT",
+                subtitle: "Hukum Mendel I & II, Dominansi, Homozigot & Heterozigot",
+                icon: "fa-seedling",
+                badgeName: "Mendelian Analyst",
+                badgeIcon: "fa-seedling",
+                objectives: [
+                    "Memahami konsep hereditas serta membedakan alel dominan dan resesif.",
+                    "Membedakan pasangan gen homozigot dominan, homozigot resesif, dan heterozigot.",
+                    "Menerapkan prinsip Hukum I Mendel (Segregasi) dan Hukum II Mendel (Asortasi Bebas)."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Hereditas & Istilah Penting Alel",
+                            content: `<p class="mb-3"><strong class="text-cyan-300">Hereditas</strong> adalah proses pewarisan sifat biologis dari induk kepada keturunannya melalui sel kelamin (gamet). Setiap gen memiliki variasi bentuk alternatif yang disebut <strong class="text-purple-300">alel</strong>.</p>
+                            <ul class="space-y-2 text-sm text-slate-300">
+                                <li class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-700"><strong class="text-cyan-300">Alel Dominan (Huruf Kapital, misal B):</strong> Alel yang sifatnya menutupi ekspresi alel pasangannya apabila berada bersama-sama.</li>
+                                <li class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-700"><strong class="text-purple-300">Alel Resesif (Huruf Kecil, misal b):</strong> Alel yang sifatnya tertutupi oleh alel dominan dan hanya muncul secara fenotipe jika dalam keadaan homozigot resesif (<code>bb</code>).</li>
+                                <li class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-700"><strong class="text-emerald-300">Homozigot vs Heterozigot:</strong> <em>Homozigot</em> memiliki pasangan alel identik (<code>BB</code> = homozigot dominan, <code>bb</code> = homozigot resesif), sedangkan <em>Heterozigot</em> memiliki pasangan alel berbeda (<code>Bb</code>).</li>
+                            </ul>`
+                        },
+                        {
+                            heading: "2. Hukum I Mendel & Hukum II Mendel",
+                            content: `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/40">
+                                    <div class="text-xs font-display text-cyan-400 mb-1">HUKUM I MENDEL (SEGREGASI BEBAS)</div>
+                                    <p class="text-sm text-slate-300">Pada saat pembentukan gamet (meiosis), pasangan alel akan <strong>memisah secara bebas</strong> sehingga setiap gamet hanya menerima satu alel dari setiap pasangannya. Contoh: Genotipe <code>Bb</code> menghasilkan gamet <code>B</code> dan <code>b</code>.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/90 border border-purple-500/40">
+                                    <div class="text-xs font-display text-purple-400 mb-1">HUKUM II MENDEL (ASORTASI BEBAS)</div>
+                                    <p class="text-sm text-slate-300">Saat pembentukan gamet pada persilangan dua sifat beda (dihibrid), alel dari satu gen akan <strong>berpasangan secara bebas</strong> dengan alel dari gen lainnya. Contoh: <code>BbKk</code> membentuk 4 macam gamet: <code>BK, Bk, bK, bk</code>.</p>
+                                </div>
+                            </div>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30 text-center">
+                            <p class="text-xs text-purple-300 font-display uppercase tracking-wider mb-2">Simulasi Segregasi & Asortasi Gamet Mendel</p>
+                            <svg viewBox="0 0 600 135" class="w-full max-w-xl mx-auto">
+                                <!-- Left: Hukum I -->
+                                <rect x="15" y="10" width="260" height="115" rx="12" fill="rgba(6,182,212,0.1)" stroke="#06b6d4"/>
+                                <text x="145" y="32" fill="#22d3ee" font-size="12" font-weight="bold" text-anchor="middle">Hukum I Mendel (Segregasi)</text>
+                                <circle cx="145" cy="58" r="18" fill="#7c3aed"/>
+                                <text x="145" y="63" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Bb</text>
+                                <line x1="133" y1="74" x2="95" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="157" y1="74" x2="195" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="95" cy="105" r="14" fill="#0891b2"/><text x="95" y="110" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">B</text>
+                                <circle cx="195" cy="105" r="14" fill="#0891b2"/><text x="195" y="110" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">b</text>
+
+                                <!-- Right: Hukum II -->
+                                <rect x="305" y="10" width="280" height="115" rx="12" fill="rgba(124,58,237,0.1)" stroke="#7c3aed"/>
+                                <text x="445" y="32" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">Hukum II Mendel (Asortasi Bebas)</text>
+                                <rect x="415" y="42" width="60" height="26" rx="8" fill="#06b6d4"/>
+                                <text x="445" y="59" fill="#070b19" font-size="13" font-weight="bold" text-anchor="middle">BbKk</text>
+                                <text x="445" y="86" fill="#cbd5e1" font-size="11" text-anchor="middle">Kombinasi Bebas 4 Gamet:</text>
+                                <text x="445" y="108" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">[BK]   [Bk]   [bK]   [bk]</text>
+                            </svg>
+                        </div>
+                    `,
+                    application: "Pada manusia, kemampuan menggulung lidah dikendalikan alel dominan (<strong>L</strong>), sedangkan tidak bisa menggulung lidah bersifat resesif (<strong>ll</strong>). Dua orang tua bergenotipe heterozigot (<strong>Ll</strong>) tetap dapat memiliki anak yang tidak mampu menggulung lidah (<strong>ll</strong>) karena alel resesif bersegregasi dan bertemu saat fertilisasi.",
+                    summary: "Alel dominan menutupi alel resesif pada individu heterozigot. Hukum I Mendel menjelaskan pemisahan pasangan alel saat meiosis, sedangkan Hukum II Mendel menjelaskan pengelompokan bebas antar pasangan alel berbeda."
+                },
+                challenges: [
+                    {
+                        type: "true_false_reason",
+                        points: 30,
+                        isBonus: false,
+                        statement: "“Individu dengan genotipe heterozigot (Tt) akan memunculkan sifat gabungan (setengah tinggi dan setengah pendek) apabila gen tinggi (T) bersifat dominan penuh terhadap gen pendek (t).”",
+                        isTrue: false,
+                        reasons: [
+                            "Karena alel dominan (T) sepenuhnya menutupi ekspresi alel resesif (t), sehingga fenotipe yang tampak tetap berbatang tinggi.",
+                            "Karena pada genotipe heterozigot kedua alel saling menghancurkan saat pembelahan mitosis.",
+                            "Karena sifat resesif (t) selalu lebih kuat dibandingkan alel dominan pada tanaman kapri."
+                        ],
+                        correctReasonIndex: 0,
+                        explanation: "Pernyataan tersebut <strong>SALAH</strong>. Pada dominansi penuh, alel dominan (T) menutupi ekspresi alel resesif (t) pada individu heterozigot (Tt), sehingga fenotipenya tetap tinggi."
+                    },
+                    {
+                        type: "fill_blanks",
+                        points: 35,
+                        isBonus: false,
+                        question: "Lengkapi laporan analisis hukum pewarisan Mendel berikut dengan memilih kata kunci ilmiah yang tepat pada setiap bagian kosong!",
+                        segments: [
+                            "Saat pembentukan sel gamet melalui pembelahan meiosis, pasangan alel akan memisah secara bebas sesuai dengan prinsip ",
+                            {
+                                id: "b1",
+                                options: ["Hukum I Mendel (Segregasi)", "Hukum II Mendel (Asortasi)", "Mutasi Kromosom"],
+                                answer: "Hukum I Mendel (Segregasi)"
+                            },
+                            ". Jika suatu individu memiliki pasangan alel yang berbeda seperti Bb, maka individu tersebut disebut bergenotipe ",
+                            {
+                                id: "b2",
+                                options: ["homozigot dominan", "heterozigot", "homozigot resesif"],
+                                answer: "heterozigot"
+                            },
+                            ". Sifat resesif baru dapat terekspresi secara fenotipe apabila genotipenya dalam kondisi ",
+                            {
+                                id: "b3",
+                                options: ["heterozigot (Bb)", "homozigot dominan (BB)", "homozigot resesif (bb)"],
+                                answer: "homozigot resesif (bb)"
+                            },
+                            "."
+                        ],
+                        explanation: "Pemisahan alel saat pembentukan gamet adalah inti <strong>Hukum I Mendel (Segregasi)</strong>. Pasangan alel berbeda (Bb) disebut <strong>heterozigot</strong>, dan sifat resesif hanya muncul pada kondisi <strong>homozigot resesif (bb)</strong>."
+                    },
+                    {
+                        type: "case_choice",
+                        points: 35,
+                        isBonus: true,
+                        question: "Studi Kasus Analisis: Tanaman kapri berbiji bulat heterozigot (Bb) menghasilkan gamet B dan b dalam jumlah seimbang. Jika tanaman tersebut membentuk gamet pada persilangan dihibrid bulat-kuning heterozigot (BbKk), pernyataan analisis manakah yang PALING TEPAT?",
+                        options: [
+                            "Hanya terbentuk 2 macam gamet yaitu BK dan bk karena alel B selalu menempel pada alel K.",
+                            "Terbentuk 4 macam kombinasi gamet (BK, Bk, bK, bk) dengan peluang masing-masing 25% karena alel-alel berasortasi secara bebas.",
+                            "Terbentuk 4 macam gamet namun gamet BK memiliki peluang 75% karena keduanya dominan.",
+                            "Genotipe BbKk termasuk homozigot dominan karena memiliki dua huruf kapital."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Analisis tepat! Berdasarkan <strong>Hukum II Mendel (Asortasi Bebas)</strong>, selama gen B/b dan K/k terletak pada kromosom non-homolog yang berbeda, keduanya bergabung secara acak membentuk 4 gamet (<strong>BK, Bk, bK, bk</strong>) masing-masing berpeluang 1/4 (25%)."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 3 -------------------- */
+            {
+                id: 3,
+                code: "MISI 03",
+                title: "LABORATORIUM PERSILANGAN",
+                subtitle: "Persilangan Monohibrid, Dihibrid, P-F1-F2 & Tabel Punnett",
+                icon: "fa-table-cells",
+                badgeName: "Punnett Architect",
+                badgeIcon: "fa-table-cells",
+                objectives: [
+                    "Mengidentifikasi notasi Parental (P), Filial 1 (F1), dan Filial 2 (F2).",
+                    "Menyusun diagram persilangan menggunakan Tabel Punnett secara akurat.",
+                    "Menghitung perbandingan rasio genotipe dan fenotipe keturunan F2."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Notasi Persilangan & Jenis Persilangan",
+                            content: `<ul class="space-y-2 text-sm text-slate-300 mb-3">
+                                <li><strong class="text-cyan-300">Parental (P):</strong> Induk yang disilangkan pada tahap awal.</li>
+                                <li><strong class="text-purple-300">Filial 1 (F1):</strong> Keturunan generasi pertama hasil persilangan Parental.</li>
+                                <li><strong class="text-emerald-300">Filial 2 (F2):</strong> Keturunan generasi kedua yang umumnya diperoleh dari persilangan sesama F1 (F1 × F1).</li>
+                            </ul>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+                                    <h4 class="font-bold text-cyan-300 text-sm mb-1">Persilangan Monohibrid (1 Sifat Beda)</h4>
+                                    <p class="text-xs text-slate-300">Contoh: Warna bunga (<code>MM</code> merah × <code>mm</code> putih) → F1: 100% <code>Mm</code> (merah). Jika F1 × F1 (<code>Mm × Mm</code>), rasio genotipe F2 = <strong>1 MM : 2 Mm : 1 mm</strong>, dan rasio fenotipe F2 = <strong>3 Merah : 1 Putih</strong>.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-500/30">
+                                    <h4 class="font-bold text-purple-300 text-sm mb-1">Persilangan Dihibrid (2 Sifat Beda)</h4>
+                                    <p class="text-xs text-slate-300">Contoh: Bentuk & warna biji (<code>BbKk × BbKk</code>). Menghasilkan 16 kombinasi kotak Punnett dengan rasio fenotipe F2 klasik: <strong>9 B_K_ : 3 B_kk : 3 bbK_ : 1 bbkk</strong>.</p>
+                                </div>
+                            </div>`
+                        },
+                        {
+                            heading: "2. Cara Menggunakan Tabel Punnett",
+                            content: `<p class="text-sm text-slate-300">Tabel Punnett adalah matriks probabilitas untuk memprediksi seluruh kemungkinan genotipe zigot hasil peleburan gamet jantan (ditulis pada baris atas) dan gamet betina (ditulis pada kolom kiri).</p>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30">
+                            <p class="text-xs text-cyan-400 font-display uppercase tracking-wider mb-3 text-center">Contoh Tabel Punnett Monohibrid (Mm × Mm)</p>
+                            <div class="max-w-xs mx-auto grid grid-cols-3 gap-1.5 text-center text-xs font-bold">
+                                <div class="p-2.5 rounded-lg bg-slate-800 text-slate-400">Gamet ♂ \ ♀</div>
+                                <div class="p-2.5 rounded-lg bg-purple-900/60 border border-purple-500/50 text-purple-200">M</div>
+                                <div class="p-2.5 rounded-lg bg-purple-900/60 border border-purple-500/50 text-purple-200">m</div>
+                                
+                                <div class="p-2.5 rounded-lg bg-cyan-900/60 border border-cyan-500/50 text-cyan-200">M</div>
+                                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">MM (Merah)</div>
+                                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">Mm (Merah)</div>
+
+                                <div class="p-2.5 rounded-lg bg-cyan-900/60 border border-cyan-500/50 text-cyan-200">m</div>
+                                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">Mm (Merah)</div>
+                                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-rose-300">mm (Putih)</div>
+                            </div>
+                        </div>
+                    `,
+                    application: "Pemulia tanaman menggunakan prinsip persilangan dihibrid untuk menggabungkan dua sifat unggul dari varietas berbeda—misalnya menyilangkan padi bulir lebat namun rentan hama dengan padi bulir sedikit namun tahan hama guna mendapatkan galur unggul baru.",
+                    summary: "Tabel Punnett mempermudah penentuan kombinasi zigot F1 dan F2. Monohibrid dominan penuh menghasilkan rasio fenotipe F2 3:1, sedangkan dihibrid menghasilkan rasio fenotipe F2 9:3:3:1."
+                },
+                challenges: [
+                    {
+                        type: "punnett",
+                        points: 35,
+                        isBonus: false,
+                        question: "Lengkapi 4 sel keturunan pada Tabel Punnett berikut untuk persilangan monohibrid bunga ungu heterozigot (Uu × Uu)! Seret (atau klik) keping genotipe ke kotak yang tepat.",
+                        gametesTop: ["U", "u"],
+                        gametesLeft: ["U", "u"],
+                        chips: ["UU", "Uu", "Uu", "uu"],
+                        cells: [
+                            { id: "c00", expected: "UU", label: "Gamet U × U" },
+                            { id: "c01", expected: "Uu", label: "Gamet u × U" },
+                            { id: "c10", expected: "Uu", label: "Gamet U × u" },
+                            { id: "c11", expected: "uu", label: "Gamet u × u" }
+                        ],
+                        explanation: "Sempurna! Hasil penggabungan gamet U dan u menghasilkan 4 kombinasi zigot: <strong>1 UU</strong> (ungu), <strong>2 Uu</strong> (ungu), dan <strong>1 uu</strong> (putih), sehingga rasio fenotipenya 3 Ungu : 1 Putih."
+                    },
+                    {
+                        type: "matching",
+                        points: 30,
+                        isBonus: false,
+                        question: "Pada tanaman kapri, alel B = biji bulat (dominan), b = biji kisut (resesif), K = warna kuning (dominan), k = warna hijau (resesif). Pasangkan genotipe dihibrid berikut dengan fenotipenya!",
+                        pairs: [
+                            { left: "BBKk", right: "Biji Bulat Warna Kuning" },
+                            { left: "Bbkk", right: "Biji Bulat Warna Hijau" },
+                            { left: "bbKK", right: "Biji Kisut Warna Kuning" },
+                            { left: "bbkk", right: "Biji Kisut Warna Hijau" }
+                        ],
+                        explanation: "Kehadiran minimal satu huruf kapital B menghasilkan biji bulat, dan minimal satu huruf kapital K menghasilkan warna kuning. Hanya jika pasangan alel resesif lengkap (bb atau kk) sifat resesif muncul."
+                    },
+                    {
+                        type: "case_choice",
+                        points: 35,
+                        isBonus: true,
+                        question: "Kalkulasi Kasus Persilangan: Seorang peneliti menyilangkan tanaman jagung tongkol besar biji kuning heterozigot (BbKk) dengan tanaman tongkol kecil biji putih homozigot resesif (bbkk). Jika dihasilkan 200 tanaman keturunan, berapa perkiraan jumlah tanaman yang berfenotipe tongkol besar biji putih (B_kk)?",
+                        options: [
+                            "25 tanaman (rasio 1/8 dari total keturunan)",
+                            "50 tanaman (rasio 1/4 atau 25% dari total keturunan)",
+                            "100 tanaman (rasio 1/2 atau 50% dari total keturunan)",
+                            "150 tanaman (rasio 3/4 atau 75% dari total keturunan)"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Analisis tepat! Persilangan uji (<em>test cross</em>) <strong>BbKk × bbkk</strong> menghasilkan 4 macam gamet dari induk heterozigot (BK, Bk, bK, bk) bertemu dengan gamet bk, menghasilkan 4 genotipe sama banyak (1 BbKk : 1 Bbkk : 1 bbKk : 1 bbkk). Maka peluang fenotipe <strong>Bbkk</strong> (besar putih) adalah 1/4 × 200 = <strong>50 tanaman</strong>."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 4 -------------------- */
+            {
+                id: 4,
+                code: "MISI 04",
+                title: "DETEKTIF KROMOSOM",
+                subtitle: "Struktur Kromosom, Autosom vs Gonosom & Penentuan Jenis Kelamin",
+                icon: "fa-xmarks-lines",
+                badgeName: "Karyotype Detective",
+                badgeIcon: "fa-magnifying-glass-chart",
+                objectives: [
+                    "Mengidentifikasi bagian-bagian utama struktur kromosom metafase.",
+                    "Membedakan kromosom tubuh (autosom) dan kromosom kelamin (gonosom).",
+                    "Menjelaskan formula kariotipe manusia serta mekanisme penentuan jenis kelamin."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Anatomi Struktur Kromosom",
+                            content: `<p class="text-sm text-slate-300 mb-3">Pada tahap metafase pembelahan sel, kromosom tampak paling jelas dengan bagian-bagian utama:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                                <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30"><strong class="text-cyan-300">Kromatid Saudara:</strong> Dua salinan identik lengan kromosom hasil replikasi DNA yang saling terhubung.</div>
+                                <div class="p-3 rounded-xl bg-slate-900/80 border border-purple-500/30"><strong class="text-purple-300">Sentromer:</strong> Bagian menyempit di tengah kromosom sebagai pusat pelekatan benang spindel.</div>
+                                <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30"><strong class="text-cyan-300">Lengan Pendek (p) & Lengan Panjang (q):</strong> Dua bagian lengan kromosom yang dipisahkan oleh sentromer.</div>
+                                <div class="p-3 rounded-xl bg-slate-900/80 border border-purple-500/30"><strong class="text-purple-300">Telomer:</strong> Bagian ujung kromosom yang menjaga kestabilan dan mencegah ujung DNA terurai.</div>
+                            </div>`
+                        },
+                        {
+                            heading: "2. Autosom, Gonosom & Penentuan Jenis Kelamin Manusia",
+                            content: `<p class="text-sm text-slate-300 mb-3">Sel tubuh (somatik) manusia normal memiliki <strong>46 kromosom (23 pasang)</strong> yang terdiri atas:</p>
+                            <ul class="space-y-2 text-sm text-slate-300">
+                                <li><strong class="text-cyan-300">Autosom (Kromosom Tubuh):</strong> Berjumlah 22 pasang (44 buah), mengatur sifat-sifat fisik tubuh umum baik pada pria maupun wanita.</li>
+                                <li><strong class="text-purple-300">Gonosom (Kromosom Kelamin):</strong> Berjumlah 1 pasang (2 buah), menentukan jenis kelamin individu.</li>
+                            </ul>
+                            <div class="mt-3 p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs sm:text-sm">
+                                <p class="mb-1"><strong class="text-emerald-300">Formula Kariotipe Sel Tubuh (2n):</strong> Wanita = <code>22AA + XX</code> (atau 44A + XX) | Pria = <code>22AA + XY</code> (atau 44A + XY).</p>
+                                <p><strong class="text-amber-300">Formula Sel Gamet (n):</strong> Ovum (sel telur) = <code>22A + X</code> | Sperma = <code>22A + X</code> atau <code>22A + Y</code>.</p>
+                            </div>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30">
+                            <p class="text-xs text-purple-300 font-display uppercase tracking-wider mb-2 text-center">Anatomi Kromosom Metafase</p>
+                            <svg viewBox="0 0 460 175" class="w-full max-w-md mx-auto">
+                                <!-- Left & Right Sister Chromatids -->
+                                <path d="M190,25 C208,65 208,110 190,150" stroke="#06b6d4" stroke-width="16" stroke-linecap="round" fill="none"/>
+                                <path d="M250,25 C232,65 232,110 250,150" stroke="#8b5cf6" stroke-width="16" stroke-linecap="round" fill="none"/>
+                                <!-- Centromere -->
+                                <circle cx="220" cy="82" r="11" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                                
+                                <!-- Callout Telomere -->
+                                <line x1="250" y1="25" x2="320" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
+                                <text x="326" y="29" fill="#38bdf8" font-size="12" font-weight="bold">Telomer (Ujung)</text>
+
+                                <!-- Callout Lengan p -->
+                                <line x1="242" y1="52" x2="320" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+                                <text x="326" y="56" fill="#e2e8f0" font-size="12" font-weight="bold">Lengan Pendek (p)</text>
+
+                                <!-- Callout Sentromer -->
+                                <line x1="231" y1="82" x2="320" y2="82" stroke="#facc15" stroke-width="1.5"/>
+                                <text x="326" y="86" fill="#fde047" font-size="12" font-weight="bold">Sentromer</text>
+
+                                <!-- Callout Lengan q -->
+                                <line x1="243" y1="120" x2="320" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+                                <text x="326" y="124" fill="#e2e8f0" font-size="12" font-weight="bold">Lengan Panjang (q)</text>
+
+                                <!-- Callout Kromatid -->
+                                <line x1="186" y1="105" x2="115" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                <text x="110" y="109" fill="#22d3ee" font-size="12" font-weight="bold" text-anchor="end">Kromatid Saudara</text>
+                            </svg>
+                        </div>
+                    `,
+                    application: "Secara biologis, sel telur ibu selalu membawa kromosom kelamin <strong>X</strong>, sedangkan sperma ayah membawa kromosom <strong>X</strong> atau <strong>Y</strong> dengan peluang 50%:50%. Dengan demikian, penentu jenis kelamin genetik bayi adalah kromosom kelamin dari sperma ayah.",
+                    summary: "Kromosom tersusun atas kromatid, sentromer, lengan p/q, dan telomer. Manusia memiliki 22 pasang autosom dan 1 pasang gonosom (XX pada wanita, XY pada pria)."
+                },
+                challenges: [
+                    {
+                        type: "label_diagram",
+                        points: 35,
+                        isBonus: false,
+                        question: "Detektif Anatomi: Identifikasi bagian struktur kromosom yang ditunjukkan oleh nomor [1], [2], [3], dan [4] pada pemindai mikroskop elektron berikut!",
+                        svg: `<svg viewBox="0 0 460 185" class="w-full max-w-lg mx-auto bg-slate-950/90 rounded-xl p-2 border border-cyan-500/30">
+                            <path d="M195,28 C212,68 212,115 195,155" stroke="#06b6d4" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <path d="M255,28 C238,68 238,115 255,155" stroke="#8b5cf6" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <circle cx="225" cy="85" r="11" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                            
+                            <!-- Pin 1: Telomer -->
+                            <line x1="255" y1="28" x2="315" y2="28" stroke="#38bdf8" stroke-width="2"/>
+                            <circle cx="328" cy="28" r="13" fill="#0891b2"/><text x="328" y="33" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+
+                            <!-- Pin 2: Sentromer -->
+                            <line x1="236" y1="85" x2="315" y2="85" stroke="#facc15" stroke-width="2"/>
+                            <circle cx="328" cy="85" r="13" fill="#ca8a04"/><text x="328" y="90" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+
+                            <!-- Pin 3: Lengan Panjang q -->
+                            <line x1="248" y1="128" x2="315" y2="128" stroke="#c084fc" stroke-width="2"/>
+                            <circle cx="328" cy="128" r="13" fill="#7c3aed"/><text x="328" y="133" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+
+                            <!-- Pin 4: Kromatid Saudara -->
+                            <line x1="192" y1="95" x2="135" y2="95" stroke="#22d3ee" stroke-width="2"/>
+                            <circle cx="120" cy="95" r="13" fill="#0e7490"/><text x="120" y="100" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">4</text>
+                        </svg>`,
+                        pins: [
+                            { num: "1", options: ["Telomer", "Sentromer", "Kromatid Saudara", "Lengan Panjang (q)"], answer: "Telomer" },
+                            { num: "2", options: ["Telomer", "Sentromer", "Kromatid Saudara", "Lengan Panjang (q)"], answer: "Sentromer" },
+                            { num: "3", options: ["Telomer", "Sentromer", "Kromatid Saudara", "Lengan Panjang (q)"], answer: "Lengan Panjang (q)" },
+                            { num: "4", options: ["Telomer", "Sentromer", "Kromatid Saudara", "Lengan Panjang (q)"], answer: "Kromatid Saudara" }
+                        ],
+                        explanation: "Nomor [1] menunjuk bagian ujung pelindung kromosom (<strong>Telomer</strong>); [2] titik pusat pelekatan spindel (<strong>Sentromer</strong>); [3] bagian bawah sentromer (<strong>Lengan Panjang q</strong>); dan [4] salah satu untai salinan kromosom (<strong>Kromatid Saudara</strong>)."
+                    },
+                    {
+                        type: "matching",
+                        points: 30,
+                        isBonus: false,
+                        question: "Identifikasi Kariotipe: Pasangkan formula susunan kromosom manusia di kolom kiri dengan jenis sel/individu yang tepat di kolom kanan!",
+                        pairs: [
+                            { left: "22AA + XY (46 kromosom)", right: "Sel somatik (sel tubuh) seorang laki-laki normal" },
+                            { left: "22AA + XX (46 kromosom)", right: "Sel somatik (sel tubuh) seorang perempuan normal" },
+                            { left: "22A + Y (23 kromosom)", right: "Sel gamet sperma pembawa penentu jenis kelamin laki-laki" },
+                            { left: "22A + X (23 kromosom)", right: "Sel gamet ovum (sel telur) yang dihasilkan ovarium" }
+                        ],
+                        explanation: "Sel somatik bersifat diploid (2n = 46 kromosom, ditulis 22AA + XX/XY), sedangkan sel kelamin/gamet bersifat haploid (n = 23 kromosom, ditulis 22A + X atau 22A + Y)."
+                    },
+                    {
+                        type: "case_choice",
+                        points: 35,
+                        isBonus: true,
+                        question: "Analisis Kasus Forensik & Konseling: Sepasang suami istri telah memiliki tiga orang anak perempuan dan mengharapkan anak keempat berjenis kelamin laki-laki. Berdasarkan mekanisme pewarisan kromosom manusia, bagaimanakah peluang biologis mereka pada kehamilan keempat?",
+                        options: [
+                            "Peluang anak laki-laki meningkat menjadi 87,5% karena tiga anak sebelumnya perempuan.",
+                            "Peluang anak laki-laki tetap 50% (1/2) karena setiap fertilisasi merupakan peristiwa acak independen antara ovum (22A+X) dengan sperma (22A+X atau 22A+Y).",
+                            "Peluang anak laki-laki 0% karena tubuh ibu hanya mampu menerima kromosom X.",
+                            "Peluang anak laki-laki 25% karena kromosom Y hanya muncul satu kali dalam empat kali pembelahan."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Analisis tepat! Setiap peristiwa pembuahan bersifat <strong>independen</strong> (tidak dipengaruhi jenis kelamin anak-anak sebelumnya). Ovum (22A+X) memiliki peluang 50% dibuahi sperma (22A+Y) menghasilkan zigot 22AA+XY (laki-laki) dan 50% dibuahi sperma (22A+X) menghasilkan zigot 22AA+XX (perempuan)."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 5 -------------------- */
+            {
+                id: 5,
+                code: "MISI 05",
+                title: "MUTASI DAN VARIASI GENETIK",
+                subtitle: "Mutasi Gen vs Kromosom, Mutagen, Dampak & Variasi Populasi",
+                icon: "fa-biohazard",
+                badgeName: "Mutation Specialist",
+                badgeIcon: "fa-biohazard",
+                objectives: [
+                    "Membedakan mutasi tingkat gen (titik) dan mutasi tingkat kromosom.",
+                    "Mengklasifikasikan agen penyebab mutasi (mutagen) fisika, kimia, dan biologi.",
+                    "Menganalisis dampak mutasi yang merugikan maupun menguntungkan bagi variasi genetik."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Pengertian Mutasi: Mutasi Gen vs Mutasi Kromosom",
+                            content: `<p class="text-sm text-slate-300 mb-3"><strong class="text-cyan-300">Mutasi</strong> adalah perubahan acak pada materi genetik (DNA atau kromosom) yang dapat diwariskan apabila terjadi pada sel gamet. Mutasi menjadi sumber utama munculnya <strong class="text-purple-300">variasi genetik</strong> dalam populasi.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                                <div class="p-4 rounded-xl bg-slate-900/85 border border-cyan-500/40">
+                                    <h4 class="font-bold text-cyan-300 mb-1.5">A. Mutasi Gen (Mutasi Titik)</h4>
+                                    <p class="text-slate-300 mb-2">Perubahan urutan basa nitrogen (A, T, G, C) di dalam satu gen:</p>
+                                    <ul class="list-disc list-inside space-y-1 text-slate-300 text-xs">
+                                        <li><strong>Substitusi:</strong> Penggantian satu pasangan basa dengan basa lain.</li>
+                                        <li><strong>Insersi (Adisi):</strong> Penyisipan/penambahan satu atau lebih basa nitrogen.</li>
+                                        <li><strong>Delesi:</strong> Hilangnya/pengurangan satu atau lebih basa nitrogen.</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/85 border border-purple-500/40">
+                                    <h4 class="font-bold text-purple-300 mb-1.5">B. Mutasi Kromosom (Aberasi)</h4>
+                                    <p class="text-slate-300 mb-2">Perubahan berskala besar pada struktur atau jumlah kromosom:</p>
+                                    <ul class="list-disc list-inside space-y-1 text-slate-300 text-xs">
+                                        <li><strong>Perubahan Struktur:</strong> Delesi segmen kromosom, duplikasi, inversi, dan translokasi.</li>
+                                        <li><strong>Perubahan Jumlah:</strong> Aneuploidi (misal Trisomi 21 / Sindrom Down) dan Poliploidi (3n, 4n pada tanaman).</li>
+                                    </ul>
+                                </div>
+                            </div>`
+                        },
+                        {
+                            heading: "2. Faktor Penyebab Mutasi (Mutagen) & Dampaknya",
+                            content: `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/40">
+                                    <div class="font-bold text-amber-300 mb-1"><i class="fa-solid fa-radiation mr-1"></i>Mutagen Fisika</div>
+                                    <p class="text-slate-300">Sinar ultraviolet (UV), sinar-X, radiasi sinar gamma, partikel radioaktif, dan suhu ekstrem.</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
+                                    <div class="font-bold text-emerald-300 mb-1"><i class="fa-solid fa-flask mr-1"></i>Mutagen Kimia</div>
+                                    <p class="text-slate-300">Kolkisin (pemicu poliploidi), asam nitrit, formaldehida, pestisida DDT, dan benzopirena.</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/40">
+                                    <div class="font-bold text-rose-300 mb-1"><i class="fa-solid fa-virus mr-1"></i>Mutagen Biologi</div>
+                                    <p class="text-slate-300">Infeksi virus tertentu (misal HPV, virus hepatitis) dan elemen genetik loncat (transposon).</p>
+                                </div>
+                            </div>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30">
+                            <p class="text-xs text-cyan-400 font-display uppercase tracking-wider mb-2 text-center">Visualisasi Perubahan Urutan Basa Pada Mutasi Gen</p>
+                            <svg viewBox="0 0 540 115" class="w-full max-w-lg mx-auto">
+                                <text x="20" y="30" fill="#94a3b8" font-size="12" font-weight="bold">DNA Normal :</text>
+                                <text x="125" y="30" fill="#22d3ee" font-size="14" font-family="monospace" font-weight="bold">A - T - G - C - C - A - T</text>
+                                
+                                <line x1="20" y1="45" x2="520" y2="45" stroke="#334155" stroke-dasharray="4 3"/>
+
+                                <text x="20" y="70" fill="#facc15" font-size="12" font-weight="bold">Substitusi :</text>
+                                <text x="125" y="70" fill="#22d3ee" font-size="14" font-family="monospace" font-weight="bold">A - T - <tspan fill="#f43f5e" text-decoration="underline">A</tspan> - C - C - A - T</text>
+                                <text x="355" y="70" fill="#cbd5e1" font-size="11">(Basa G diganti basa A)</text>
+
+                                <text x="20" y="100" fill="#c084fc" font-size="12" font-weight="bold">Delesi     :</text>
+                                <text x="125" y="100" fill="#22d3ee" font-size="14" font-family="monospace" font-weight="bold">A - T - C - C - A - T</text>
+                                <text x="355" y="100" fill="#cbd5e1" font-size="11">(Basa G hilang → pergeseran rangka)</text>
+                            </svg>
+                        </div>
+                    `,
+                    application: "Tidak semua mutasi merugikan! Dalam bidang pertanian, mutasi buatan menggunakan zat kimia <strong>kolkisin</strong> menginduksi kromosom poliploid (3n) pada semangka sehingga menghasilkan <strong>semangka tanpa biji</strong> yang berdaging tebal dan bernilai ekonomi tinggi.",
+                    summary: "Mutasi gen mengubah urutan basa DNA (substitusi, insersi, delesi), sedangkan mutasi kromosom mengubah struktur/jumlah kromosom. Mutagen berasal dari faktor fisika, kimia, maupun biologi."
+                },
+                challenges: [
+                    {
+                        type: "mcq_svg",
+                        points: 30,
+                        isBonus: false,
+                        question: "Perhatikan hasil sekuensing rantai DNA sampel di laboratorium berikut! Jenis mutasi gen apakah yang terjadi pada rantai mutan tersebut?",
+                        svg: `<svg viewBox="0 0 460 95" class="w-full max-w-md mx-auto bg-slate-950/90 rounded-xl p-2 border border-purple-500/40">
+                            <text x="20" y="34" fill="#94a3b8" font-size="12" font-weight="bold">Sekuens Asli  :</text>
+                            <text x="135" y="34" fill="#38bdf8" font-size="15" font-family="monospace" font-weight="bold">T - A - C - G - T - A</text>
+                            <text x="20" y="70" fill="#facc15" font-size="12" font-weight="bold">Sekuens Mutan :</text>
+                            <text x="135" y="70" fill="#38bdf8" font-size="15" font-family="monospace" font-weight="bold">T - A - <tspan fill="#4ade80">G</tspan> - C - G - T - A</text>
+                        </svg>`,
+                        options: [
+                            "Delesi, karena terdapat satu basa nitrogen yang terhapus dari rantai",
+                            "Insersi (Adisi), karena terjadi penyisipan basa Guanin (G) di tengah rantai sehingga panjang rantai bertambah",
+                            "Substitusi, karena basa C berubah menjadi basa G tanpa menambah jumlah basa",
+                            "Poliploidi, karena seluruh set kromosom mengganda menjadi 3n"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Tepat! Sekuens asli memiliki 6 basa (T-A-C-G-T-A), sedangkan sekuens mutan memiliki 7 basa (T-A-<strong>G</strong>-C-G-T-A) akibat penyisipan satu basa Guanin. Penyisipan basa baru disebut <strong>Insersi (Adisi)</strong>."
+                    },
+                    {
+                        type: "categorize",
+                        points: 35,
+                        isBonus: false,
+                        question: "Klasifikasi Agen Mutagen: Kelompokkan 6 faktor penyebab mutasi berikut ke dalam 3 kategori mutagen yang tepat!",
+                        categories: [
+                            { id: "fisika", label: "Mutagen Fisika", icon: "fa-radiation", color: "amber" },
+                            { id: "kimia", label: "Mutagen Kimia", icon: "fa-flask", color: "emerald" },
+                            { id: "biologi", label: "Mutagen Biologi", icon: "fa-virus", color: "rose" }
+                        ],
+                        items: [
+                            { id: "m1", text: "Radiasi Sinar Ultraviolet (UV)", category: "fisika" },
+                            { id: "m2", text: "Zat Kolkisin (Poliploidi)", category: "kimia" },
+                            { id: "m3", text: "Infeksi Human Papillomavirus (HPV)", category: "biologi" },
+                            { id: "m4", text: "Radiasi Sinar Gamma & Sinar-X", category: "fisika" },
+                            { id: "m5", text: "Asam Nitrit & Formaldehida", category: "kimia" },
+                            { id: "m6", text: "Transposon (Elemen Genetik Loncat)", category: "biologi" }
+                        ],
+                        explanation: "Gelombang radiasi berenergi tinggi (UV, Gamma, Sinar-X) termasuk <strong>Mutagen Fisika</strong>; senyawa reaktif seperti kolkisin dan asam nitrit adalah <strong>Mutagen Kimia</strong>; sedangkan virus dan transposon merupakan <strong>Mutagen Biologi</strong>."
+                    },
+                    {
+                        type: "case_choice",
+                        points: 35,
+                        isBonus: true,
+                        question: "Studi Kasus Evolusi & Resistensi: Pada sebuah lahan pertanian yang terus-menerus disemprot insektisida dosis tinggi selama 5 tahun, muncul populasi hama serangga baru yang kebal terhadap racun tersebut. Manakah penjelasan genetika yang PALING AKURAT mengenai fenomena ini?",
+                        options: [
+                            "Insektisida secara sengaja mengajari serangga cara mengubah DNA-nya agar menjadi kebal.",
+                            "Mutasi acak yang sudah ada pada sebagian kecil serangga memberikan sifat tahan racun; penyemprotan menyeleksi individu mutan tersebut untuk bertahan hidup dan mewariskan alel kebalnya.",
+                            "Semua serangga mengalami mutasi kromosom poliploid sehingga tubuhnya membesar.",
+                            "Mutasi pada sel otot serangga langsung diwariskan kepada keturunannya tanpa melalui sel gamet."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Analisis luar biasa! Mutasi terjadi secara <strong>acak</strong> (bukan diarahkan oleh kebutuhan). Ketika lingkungan berubah akibat insektisida, individu yang kebetulan membawa variasi mutasi resisten mampu bertahan hidup, bereproduksi, dan meningkatkan frekuensi alel kebal dalam populasi."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 6 -------------------- */
+            {
+                id: 6,
+                code: "MISI 06 (FINAL)",
+                title: "FINAL GENETIC DECISION",
+                subtitle: "Sintesis Terpadu Genetika & Pengambilan Keputusan Ilmiah",
+                icon: "fa-crown",
+                badgeName: "Grand Genetic Strategist",
+                badgeIcon: "fa-crown",
+                objectives: [
+                    "Menghubungkan secara utuh konsep DNA, gen, kromosom, hukum Mendel, persilangan, dan mutasi.",
+                    "Menganalisis data silsilah genetik dan menemukan kekeliruan konsep ilmiah.",
+                    "Mengambil keputusan strategis berbasis bukti genetika dalam riset pemuliaan dan kesehatan."
+                ],
+                learning: {
+                    sections: [
+                        {
+                            heading: "1. Sintesis Besar Alur Informasi & Pewarisan Genetik",
+                            content: `<p class="text-sm text-slate-300 mb-3">Seluruh konsep yang telah Anda pelajari membentuk satu kesatuan sistem kehidupan yang saling terhubung:</p>
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-xs sm:text-sm space-y-2">
+                                <p><span class="text-cyan-300 font-bold">1. Penyimpanan Kode:</span> Informasi sifat tersimpan dalam urutan basa <strong class="text-white">DNA (Gen)</strong> yang terkemas rapat di dalam <strong class="text-white">Kromosom</strong> (22AA + XX/XY pada manusia).</p>
+                                <p><span class="text-purple-300 font-bold">2. Transmisi Antar Generasi:</span> Saat pembentukan gamet (meiosis), alel bersegregasi (<strong class="text-white">Hukum I Mendel</strong>) dan berasortasi bebas (<strong class="text-white">Hukum II Mendel</strong>), lalu bergabung kembali saat fertilisasi sesuai peluang <strong class="text-white">Tabel Punnett</strong>.</p>
+                                <p><span class="text-emerald-300 font-bold">3. Sumber Keanekaragaman:</span> <strong class="text-white">Mutasi</strong> pada DNA atau kromosom menciptakan alel baru yang memicu variasi genetik dalam populasi, baik yang bersifat adaptif maupun kelainan genetik.</p>
+                            </div>`
+                        },
+                        {
+                            heading: "2. Penerapan Strategis Genetika Modern",
+                            content: `<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-500/30">
+                                    <h4 class="font-bold text-purple-300 mb-1"><i class="fa-solid fa-heart-pulse mr-1"></i>Konseling Genetika</h4>
+                                    <p class="text-slate-300">Menganalisis silsilah keluarga (pedigree) untuk memprediksi risiko pewarisan kelainan resesif seperti talasemia atau albino pada pasangan pembawa sifat (<em>carrier</em>).</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+                                    <h4 class="font-bold text-cyan-300 mb-1"><i class="fa-solid fa-wheat-awn mr-1"></i>Pemuliaan Tanaman</h4>
+                                    <p class="text-slate-300">Mengombinasikan persilangan selektif (hibridisasi) dan induksi mutasi terarah untuk menghasilkan varietas unggul tahan kekeringan dan berproduktivitas tinggi.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                                    <h4 class="font-bold text-emerald-300 mb-1"><i class="fa-solid fa-fingerprint mr-1"></i>Identifikasi Forensik</h4>
+                                    <p class="text-slate-300">Memanfaatkan keunikan profil urutan DNA setiap individu untuk pelacakan kekerabatan biologis dan investigasi hukum.</p>
+                                </div>
+                            </div>`
+                        }
+                    ],
+                    diagramSVG: `
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30 text-center">
+                            <p class="text-xs text-cyan-300 font-display uppercase tracking-wider mb-2">Peta Keterkaitan Konsep Genetika Terpadu</p>
+                            <svg viewBox="0 0 660 95" class="w-full max-w-2xl mx-auto">
+                                <rect x="10" y="25" width="110" height="44" rx="10" fill="rgba(6,182,212,0.2)" stroke="#06b6d4"/>
+                                <text x="65" y="51" fill="#22d3ee" font-size="11" font-weight="bold" text-anchor="middle">DNA & Gen</text>
+
+                                <path d="M125 47 L150 47" stroke="#94a3b8" stroke-width="2"/><polygon points="150,43 158,47 150,51" fill="#94a3b8"/>
+
+                                <rect x="162" y="25" width="115" height="44" rx="10" fill="rgba(124,58,237,0.2)" stroke="#7c3aed"/>
+                                <text x="219" y="51" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">Kromosom (2n)</text>
+
+                                <path d="M282 47 L307 47" stroke="#94a3b8" stroke-width="2"/><polygon points="307,43 315,47 307,51" fill="#94a3b8"/>
+
+                                <rect x="319" y="25" width="145" height="44" rx="10" fill="rgba(6,182,212,0.2)" stroke="#06b6d4"/>
+                                <text x="391" y="51" fill="#22d3ee" font-size="11" font-weight="bold" text-anchor="middle">Meiosis & Persilangan</text>
+
+                                <path d="M469 47 L494 47" stroke="#94a3b8" stroke-width="2"/><polygon points="494,43 502,47 494,51" fill="#94a3b8"/>
+
+                                <rect x="506" y="25" width="144" height="44" rx="10" fill="rgba(16,185,129,0.2)" stroke="#10b981"/>
+                                <text x="578" y="51" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">Fenotipe & Variasi</text>
+                            </svg>
+                        </div>
+                    `,
+                    application: "Sebagai Kepala Peneliti Genetika, setiap rekomendasi eksperimen harus mempertimbangkan hukum segregasi gamet, stabilitas kromosom, serta peluang kemunculan sifat resesif pada generasi berikutnya.",
+                    summary: "Penguasaan genetika menyeluruh memadukan pemahaman struktur molekuler (DNA-gen-kromosom), pola pewarisan kuantitatif (Mendel & Punnett), serta dinamika perubahan genetik (mutasi)."
+                },
+                challenges: [
+                    {
+                        type: "sequence",
+                        points: 25,
+                        isBonus: false,
+                        question: "Susunlah urutan tahapan aliran informasi dan pewarisan sifat dari tingkat molekuler hingga munculnya sifat pada individu keturunan (dari langkah 1 hingga langkah 5)!",
+                        steps: [
+                            "Urutan basa nitrogen pada gen di dalam DNA menyandi instruksi genetik spesifik.",
+                            "DNA terkondensasi menjadi kromosom di dalam inti sel induk sebelum pembelahan.",
+                            "Pasangan kromosom homolog dan alel bersegregasi secara bebas membentuk gamet haploid (n).",
+                            "Fertilisasi menggabungkan gamet jantan dan betina membentuk kombinasi genotipe zigot diploid (2n).",
+                            "Genotipe zigot berekspresi bersama faktor lingkungan membentuk fenotipe keturunan."
+                        ],
+                        explanation: "Urutan logis pewarisan sifat dimulai dari kode molekuler (<strong>DNA/Gen</strong>) → pengemasan dalam <strong>Kromosom</strong> → pemisahan alel saat pembentukan <strong>Gamet</strong> → penggabungan saat <strong>Fertilisasi</strong> → ekspresi <strong>Fenotipe</strong>."
+                    },
+                    {
+                        type: "find_error",
+                        points: 25,
+                        isBonus: false,
+                        question: "Audit Laporan Peneliti Junior: Bacalah 4 poin kesimpulan laporan penelitian berikut, lalu klik SATU pernyataan yang mengandung KESALAHAN KONSEP ILMIAH!",
+                        statements: [
+                            "Poin A: Sepasang suami istri normal pembawa sifat albino (Aa × Aa) memiliki peluang 25% melahirkan anak albino (aa).",
+                            "Poin B: Sel telur wanita normal membawa formula kromosom 22A + X, sedangkan sperma pria membawa 22A + X atau 22A + Y.",
+                            "Poin C: Mutasi substitusi pada sel kulit akibat paparan sinar UV berlebih akan otomatis diwariskan kepada seluruh anak-anaknya.",
+                            "Poin D: Persilangan dihibrid antara dua individu heterozigot (BbKk × BbKk) menghasilkan 16 kombinasi sel pada tabel Punnett."
+                        ],
+                        errorIndex: 2,
+                        explanation: "Audit berhasil! <strong>Poin C keliru</strong> karena mutasi yang terjadi pada <strong>sel tubuh (sel somatik seperti sel kulit)</strong> tidak akan diwariskan kepada keturunan. Hanya mutasi yang terjadi pada <strong>sel kelamin (gamet/germinal)</strong> yang dapat diwariskan ke generasi berikutnya."
+                    },
+                    {
+                        type: "case_choice",
+                        points: 25,
+                        isBonus: true,
+                        question: "Analisis Data Persilangan Galur Murni: Seorang pemulia tanaman menyilangkan galur murni padi bulir lebat batang tinggi (LLTT) dengan galur murni bulir sedikit batang pendek (lltt). Diketahui L (lebat) dominan terhadap l (sedikit), dan T (tinggi) dominan terhadap t (pendek). Jika F1 disilangkan sesamanya (F1 × F1), berapa persentase keturunan F2 yang memiliki sifat bulir lebat DAN batang pendek (L_tt)?",
+                        options: [
+                            "6,25% (1/16 bagian dari seluruh keturunan F2)",
+                            "18,75% (3/16 bagian dari seluruh keturunan F2)",
+                            "56,25% (9/16 bagian dari seluruh keturunan F2)",
+                            "25,00% (4/16 bagian dari seluruh keturunan F2)"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Tepat sekali! Persilangan P (LLTT × lltt) menghasilkan F1 100% <strong>LlTt</strong>. Persilangan F1 × F1 menghasilkan rasio fenotipe F2 <strong>9 L_T_ : 3 L_tt : 3 llT_ : 1 lltt</strong>. Kelompok bulir lebat batang pendek (L_tt) berjumlah <strong>3/16 = 18,75%</strong>."
+                    },
+                    {
+                        type: "final_decision",
+                        points: 25,
+                        isBonus: true,
+                        question: "SIMULASI KEPUTUSAN AKHIR KEPALA LABORATORIUM: Balai Riset Pertanian meminta keputusan Anda untuk merilis benih kedelai unggul baru dengan syarat: (1) berbiji besar (B dominan), (2) tahan jamur (T dominan), dan (3) harus merupakan galur murni homozigot (BBTT) agar sifatnya tidak terpecah saat ditanam kembali oleh petani. Anda memiliki dua kandidat tanaman berfenotipe biji besar tahan jamur dari F2 (genotipe belum diketahui: bisa BBTT, BbTT, BBTt, atau BbTt). Langkah keputusan ilmiah manakah yang PALING TEPAT Anda ambil?",
+                        options: [
+                            "Langsung membagikan seluruh benih F2 kepada petani karena semua tanaman berfenotipe biji besar dan tahan jamur pasti memiliki genotipe BBTT.",
+                            "Melakukan uji silang (Test Cross) menyilangkan kandidat dengan tanaman homozigot resesif (bbtt), lalu hanya memilih induk yang 100% keturunannya berfenotipe biji besar tahan jamur (BbTt).",
+                            "Menyinari seluruh benih F2 dengan radiasi sinar gamma dosis tinggi agar genotipe heterozigot berubah menjadi homozigot.",
+                            "Menyilangkan kandidat dengan tanaman heterozigot (BbTt) dan langsung merilis keturunan yang berbatang paling tinggi."
+                        ],
+                        correctIndex: 1,
+                        explanation: "KEPUTUSAN ILMIAH SEMPURNA! Fenotipe dominan (B_T_) bisa memiliki 4 kemungkinan genotipe. Dengan melakukan <strong>Test Cross (× bbtt)</strong>, hanya induk galur murni homozigot <strong>BBTT</strong> yang akan menghasilkan 100% keturunan seragam (BbTt: biji besar tahan jamur). Jika muncul keturunan resesif, berarti induknya masih heterozigot dan tidak layak dirilis sebagai galur murni!"
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
+           ========================================================================== */
+        const STORAGE_KEY = 'genetic_decision_challenge_v1';
+
+        let gameState = {
+            playerName: '',
+            unlockedLevel: 1,
+            levels: {
+                1: { completed: false, score: 0, stars: 0, materialRead: false },
+                2: { completed: false, score: 0, stars: 0, materialRead: false },
+                3: { completed: false, score: 0, stars: 0, materialRead: false },
+                4: { completed: false, score: 0, stars: 0, materialRead: false },
+                5: { completed: false, score: 0, stars: 0, materialRead: false },
+                6: { completed: false, score: 0, stars: 0, materialRead: false }
+            }
+        };
+
+        // Runtime session state for active level
+        let currentView = 'home';
+        let activeLevelId = 1;
+        let challengeSession = {
+            qIndex: 0,
+            earnedPoints: 0,
+            answered: false,
+            // Temporary interaction states per question type
+            selectedOption: null,
+            selectedTF: null,
+            selectedReason: null,
+            matchingLeft: null,
+            matchedPairs: {}, // left -> right
+            catAssignments: {}, // itemId -> categoryId
+            selectedChipId: null,
+            punnettPlacements: {}, // cellId -> chipValue
+            selectedPunnettChipIdx: null,
+            usedPunnettChipIndices: [],
+            sequenceOrder: []
+        };
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.levels) {
+                        gameState = { ...gameState, ...parsed };
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal memuat localStorage:", e);
+            }
+            updateHeaderHUD();
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+            } catch (e) {
+                console.warn("Gagal menyimpan localStorage:", e);
+            }
+            updateHeaderHUD();
+        }
+
+        function getTotalScore() {
+            return Object.values(gameState.levels).reduce((acc, lvl) => acc + (lvl.score || 0), 0);
+        }
+
+        function getCompletedCount() {
+            return Object.values(gameState.levels).filter(l => l.completed).length;
+        }
+
+        function isAllCompleted() {
+            return getCompletedCount() === LEVELS_DATA.length;
+        }
+
+        function getAchievementCategory(avgPercent) {
+            if (avgPercent >= 90) {
+                return {
+                    title: "Master of Genetics",
+                    color: "text-cyan-300",
+                    badgeBg: "from-cyan-500 to-purple-600",
+                    desc: "Penguasaan konsep molekuler, hukum pewarisan Mendel, analisis persilangan, dan keputusan strategis genetika berada pada tingkat tertinggi!"
+                };
+            } else if (avgPercent >= 80) {
+                return {
+                    title: "Genetic Expert",
+                    color: "text-purple-300",
+                    badgeBg: "from-purple-600 to-indigo-600",
+                    desc: "Kemampuan analisis dan penalaran genetika sangat kuat dengan ketelitian tinggi dalam memecahkan studi kasus."
+                };
+            } else if (avgPercent >= 70) {
+                return {
+                    title: "Young Geneticist",
+                    color: "text-emerald-300",
+                    badgeBg: "from-emerald-500 to-cyan-600",
+                    desc: "Pemahaman fundamental genetika sudah baik dan mampu menerapkan konsep pewarisan sifat secara tepat."
+                };
+            } else {
+                return {
+                    title: "Genetic Explorer",
+                    color: "text-amber-300",
+                    badgeBg: "from-amber-500 to-orange-600",
+                    desc: "Langkah awal eksplorasi laboratorium berhasil! Ulangi misi untuk memperdalam analisis dan meningkatkan skor."
+                };
+            }
+        }
+
+        function updateHeaderHUD() {
+            const nameBadge = document.getElementById('nav-researcher-badge');
+            const nameEl = document.getElementById('nav-player-name');
+            const scoreEl = document.getElementById('nav-total-score');
+            if (gameState.playerName && gameState.playerName.trim() !== '') {
+                nameBadge.classList.remove('hidden');
+                nameBadge.classList.add('flex');
+                nameEl.textContent = gameState.playerName;
+            } else {
+                nameBadge.classList.add('hidden');
+            }
+            scoreEl.textContent = getTotalScore();
+        }
+
+        /* ==========================================================================
+           4. MODAL & DIALOG HELPERS (NO ALERT/CONFIRM)
+           ========================================================================== */
+        function openTutorialModal() {
+            SoundFX.click();
+            const m = document.getElementById('modal-tutorial');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeTutorialModal() {
+            SoundFX.click();
+            const m = document.getElementById('modal-tutorial');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function showDialog({ title, message, type = 'info', confirmText = 'OK', cancelText = null, onConfirm = null }) {
+            const modal = document.getElementById('modal-dialog');
+            const titleEl = document.getElementById('dialog-title');
+            const msgEl = document.getElementById('dialog-message');
+            const iconEl = document.getElementById('dialog-icon');
+            const actionsEl = document.getElementById('dialog-actions');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (type === 'danger') {
+                iconEl.className = 'w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300';
+                iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                iconEl.className = 'w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            actionsEl.innerHTML = '';
+            if (cancelText) {
+                const btnCancel = document.createElement('button');
+                btnCancel.className = 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition';
+                btnCancel.textContent = cancelText;
+                btnCancel.onclick = () => {
+                    SoundFX.click();
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                };
+                actionsEl.appendChild(btnCancel);
+            }
+
+            const btnOk = document.createElement('button');
+            btnOk.className = type === 'danger'
+                ? 'px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition'
+                : 'btn-futuristic px-5 py-2 rounded-xl text-white text-sm font-semibold';
+            btnOk.textContent = confirmText;
+            btnOk.onclick = () => {
+                SoundFX.click();
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (onConfirm) onConfirm();
+            };
+            actionsEl.appendChild(btnOk);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function confirmResetProgress() {
+            SoundFX.click();
+            showDialog({
+                title: "Reset Seluruh Data Laboratorium?",
+                message: "Semua skor, bintang, dan status pembukaan level akan dikembalikan ke awal. Tindakan ini tidak dapat dibatalkan.",
+                type: "danger",
+                confirmText: "Ya, Reset Progres",
+                cancelText: "Batal",
+                onConfirm: () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    gameState = {
+                        playerName: '',
+                        unlockedLevel: 1,
+                        levels: {
+                            1: { completed: false, score: 0, stars: 0, materialRead: false },
+                            2: { completed: false, score: 0, stars: 0, materialRead: false },
+                            3: { completed: false, score: 0, stars: 0, materialRead: false },
+                            4: { completed: false, score: 0, stars: 0, materialRead: false },
+                            5: { completed: false, score: 0, stars: 0, materialRead: false },
+                            6: { completed: false, score: 0, stars: 0, materialRead: false }
+                        }
+                    };
+                    updateHeaderHUD();
+                    navigateTo('home');
+                }
+            });
+        }
+
+        /* ==========================================================================
+           5. NAVIGATION & VIEW ROUTER
+           ========================================================================== */
+        function navigateTo(view, levelId = null) {
+            SoundFX.click();
+            currentView = view;
+            if (levelId !== null) activeLevelId = levelId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (view === 'home') renderHomeView();
+            else if (view === 'learning') renderLearningView(activeLevelId);
+            else if (view === 'challenge') startLevelChallenge(activeLevelId);
+            else if (view === 'results') renderResultsView();
+        }
+
+        /* ==========================================================================
+           6. VIEW 1: LANDING & LEVEL HUB
+           ========================================================================== */
+        function renderHomeView() {
+            const container = document.getElementById('app-container');
+            const completedCount = getCompletedCount();
+            const progressPercent = Math.round((completedCount / LEVELS_DATA.length) * 100);
+            const allDone = isAllCompleted();
+
+            container.innerHTML = `
+                <!-- Hero Futuristic Lab Banner -->
+                <section class="glass-panel rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden border border-cyan-500/30">
+                    <!-- Decorative Glowing Orbs -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold tracking-wide">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                SIMULASI LABORATORIUM GENETIKA FUTURISTIK
+                            </div>
+
+                            <h1 class="font-display font-black text-2xl sm:text-4xl lg:text-[40px] leading-tight text-white">
+                                GENETIC DECISION <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">CHALLENGE</span>
+                            </h1>
+                            <p class="font-display text-sm sm:text-base text-purple-300 tracking-wide">
+                                Petualangan Mengungkap Rahasia Genetika
+                            </p>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                                Selamat datang di pusat riset genetika masa depan! Anda berperan sebagai <strong>Peneliti Genetika</strong> yang bertugas memecahkan 6 misi ilmiah—mulai dari struktur DNA, Hukum Mendel, laboratorium persilangan Punnett, deteksi kromosom, analisis mutasi, hingga pengambilan keputusan genetik tingkat lanjut.
+                            </p>
+
+                            <!-- Researcher Name Input & Primary Actions -->
+                            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl">
+                                <div class="relative flex-grow">
+                                    <i class="fa-solid fa-id-card-clip absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400"></i>
+                                    <input 
+                                        type="text" 
+                                        id="input-researcher-name" 
+                                        value="${escapeHTML(gameState.playerName)}"
+                                        placeholder="Masukkan Nama Peneliti Anda..." 
+                                        maxlength="32"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/40 focus:border-cyan-400 focus:outline-none text-white text-sm placeholder:text-slate-500"
+                                    />
+                                </div>
+                                <button onclick="handleStartAdventure()" class="btn-futuristic px-6 py-3 rounded-xl font-display font-bold text-sm text-white flex items-center justify-center gap-2 whitespace-nowrap">
+                                    <i class="fa-solid fa-rocket"></i>
+                                    MULAI PETUALANGAN
+                                </button>
+                            </div>
+
+                            <!-- Secondary Utility Controls -->
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button onclick="openTutorialModal()" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs sm:text-sm text-cyan-300 font-medium flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-book-open"></i> Petunjuk Bermain
+                                </button>
+                                <button onclick="navigateTo('results')" ${allDone ? '' : 'disabled'} class="px-4 py-2 rounded-xl ${allDone ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 hover:brightness-110' : 'bg-slate-900/60 border border-slate-800 text-slate-500 cursor-not-allowed'} text-xs sm:text-sm flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-certificate"></i> ${allDone ? 'Lihat Hasil Akhir & Sertifikat' : 'Sertifikat (Selesaikan 6 Misi)'}
+                                </button>
+                                <button onclick="confirmResetProgress()" class="px-3.5 py-2 rounded-xl bg-slate-900/70 hover:bg-rose-950/50 border border-slate-800 hover:border-rose-500/40 text-xs text-slate-400 hover:text-rose-300 flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset Progres
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Animated Futuristic DNA SVG Illustration -->
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-gradient-to-b from-purple-900/30 to-cyan-900/20 border border-cyan-500/30 flex items-center justify-center animate-float shadow-2xl">
+                                <svg viewBox="0 0 200 200" class="w-44 h-44 sm:w-52 sm:h-52">
+                                    <defs>
+                                        <linearGradient id="dnaGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#06b6d4"/>
+                                            <stop offset="100%" stop-color="#7c3aed"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Orbit Ring -->
+                                    <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(6,182,212,0.25)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                                    <!-- DNA Double Helix Vertical -->
+                                    <path d="M70,25 C130,55 130,85 70,115 C130,145 130,165 70,180" fill="none" stroke="#06b6d4" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M130,25 C70,55 70,85 130,115 C70,145 70,165 130,180" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+                                    <!-- Base pairs -->
+                                    <line x1="82" y1="42" x2="118" y2="42" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="82" y1="70" x2="118" y2="70" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="82" y1="100" x2="118" y2="100" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="82" y1="130" x2="118" y2="130" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="82" y1="158" x2="118" y2="158" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Overall Progress Tracker -->
+                <section class="glass-panel rounded-2xl p-5 mb-8 border border-purple-500/25">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-cyan-400"></i>
+                            <span class="font-display font-bold text-xs sm:text-sm text-white tracking-wider">PROGRES EKSPEDISI GENETIKA</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-semibold text-cyan-300">
+                            ${completedCount} dari ${LEVELS_DATA.length} Misi Selesai (${progressPercent}%)
+                        </span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                        <div class="h-full rounded-full bg-gradient-to-r from-purple-600 via-cyan-500 to-emerald-400 transition-all duration-700" style="width: ${progressPercent}%"></div>
+                    </div>
+                </section>
+
+                <!-- 6 Mission Cards Grid -->
+                <section>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-layer-group text-purple-400"></i>
+                            PETA MISI LABORATORIUM
+                        </h2>
+                        <span class="text-xs text-slate-400">Selesaikan misi berurutan untuk membuka tahap berikutnya</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${LEVELS_DATA.map(lvl => {
+                            const state = gameState.levels[lvl.id];
+                            const isUnlocked = lvl.id <= gameState.unlockedLevel;
+                            const starsHTML = [1, 2, 3].map(s => 
+                                `<i class="fa-solid fa-star text-xs ${s <= state.stars ? 'text-amber-400 drop-shadow' : 'text-slate-700'}"></i>`
+                            ).join('');
+
+                            return `
+                                <div class="glass-panel glass-card-hover rounded-2xl p-5 flex flex-col justify-between relative ${isUnlocked ? 'border-cyan-500/30' : 'locked-card opacity-60 border-slate-800'}">
+                                    <div>
+                                        <!-- Top Row: Code + Lock/Completed Status -->
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-display font-bold tracking-wider ${state.completed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : isUnlocked ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'bg-slate-800 text-slate-400'}">
+                                                ${lvl.code}
+                                            </span>
+                                            <div class="flex items-center gap-1.5">
+                                                ${state.completed ? `<div class="flex gap-1 bg-slate-900/90 px-2 py-1 rounded-lg border border-amber-500/30">${starsHTML}</div>` : ''}
+                                                ${!isUnlocked ? `<span class="text-xs text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800"><i class="fa-solid fa-lock mr-1"></i>Terkunci</span>` : ''}
+                                            </div>
+                                        </div>
+
+                                        <!-- Icon & Title -->
+                                        <div class="flex items-start gap-3.5 mb-3">
+                                            <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center text-xl ${state.completed ? 'bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 text-emerald-300 border border-emerald-400/40' : isUnlocked ? 'bg-gradient-to-br from-purple-600/30 to-cyan-500/20 text-cyan-300 border border-cyan-400/40' : 'bg-slate-900 text-slate-600 border border-slate-800'}">
+                                                <i class="fa-solid ${lvl.icon}"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug">${lvl.title}</h3>
+                                                <p class="text-xs text-slate-400 mt-1 line-clamp-2">${lvl.subtitle}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Metadata & Action Button -->
+                                    <div class="pt-4 mt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                                        <div class="text-xs">
+                                            ${state.completed 
+                                                ? `<span class="text-emerald-400 font-semibold"><i class="fa-solid fa-award mr-1"></i>Skor: ${state.score}</span>`
+                                                : isUnlocked 
+                                                    ? `<span class="text-cyan-300 font-medium"><i class="fa-solid fa-microscope mr-1"></i>Siap Dieksplorasi</span>`
+                                                    : `<span class="text-slate-500">Selesaikan Misi 0${lvl.id - 1}</span>`
+                                            }
+                                        </div>
+
+                                        <button 
+                                            onclick="selectLevel(${lvl.id})" 
+                                            ${isUnlocked ? '' : 'disabled'}
+                                            class="px-4 py-2 rounded-xl text-xs font-display font-bold transition flex items-center gap-1.5 ${isUnlocked ? 'btn-futuristic text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                                            ${state.completed ? 'ULANGI MISI' : isUnlocked ? 'MASUK LAB' : 'TERKUNCI'}
+                                            <i class="fa-solid ${isUnlocked ? 'fa-arrow-right' : 'fa-lock'}"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function ensurePlayerName() {
+            const input = document.getElementById('input-researcher-name');
+            if (input) {
+                const val = input.value.trim();
+                if (val) {
+                    gameState.playerName = val;
+                    saveProgress();
+                }
+            }
+            if (!gameState.playerName || gameState.playerName.trim() === '') {
+                gameState.playerName = "Peneliti Muda";
+                saveProgress();
+            }
+        }
+
+        function handleStartAdventure() {
+            const input = document.getElementById('input-researcher-name');
+            const val = input ? input.value.trim() : '';
+            if (!val) {
+                SoundFX.wrong();
+                showDialog({
+                    title: "Identitas Peneliti Diperlukan",
+                    message: "Silakan masukkan Nama Peneliti Anda terlebih dahulu sebelum memasuki ruang laboratorium genetika (nama akan dicantumkan pada sertifikat digital Anda).",
+                    confirmText: "Isi Nama Sekarang",
+                    onConfirm: () => {
+                        if (input) input.focus();
+                    }
+                });
+                return;
+            }
+            gameState.playerName = val;
+            saveProgress();
+            // Open highest unlocked incomplete level, or Level 1
+            let targetLvl = gameState.unlockedLevel;
+            if (targetLvl > LEVELS_DATA.length) targetLvl = 1;
+            navigateTo('learning', targetLvl);
+        }
+
+        function selectLevel(levelId) {
+            if (levelId > gameState.unlockedLevel) return;
+            ensurePlayerName();
+            navigateTo('learning', levelId);
+        }
+
+        /* ==========================================================================
+           7. VIEW 2: ZONA 1 - GENETIC LEARNING ZONE (MATERI WAJIB SEBELUM CHALLENGE)
+           ========================================================================== */
+        function renderLearningView(levelId) {
+            const lvl = LEVELS_DATA.find(l => l.id === levelId);
+            const lvlState = gameState.levels[levelId];
+            const container = document.getElementById('app-container');
+
+            container.innerHTML = `
+                <!-- Breadcrumb & Navigation -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-300 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left text-cyan-400"></i> Kembali ke Peta Misi
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-display font-bold">
+                            ZONA 1: GENETIC LEARNING ZONE
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Main Learning Module Card -->
+                <article class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/30 space-y-6">
+                    <!-- 1. Header & Learning Objectives -->
+                    <header class="border-b border-slate-800 pb-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-display font-bold text-xs">
+                                ${lvl.code}
+                            </span>
+                            <span class="text-xs text-slate-400">Modul Pra-Eksperimen Wajib</span>
+                        </div>
+                        <h1 class="font-display font-black text-2xl sm:text-3xl text-white mb-2">${lvl.title}</h1>
+                        <p class="text-sm text-cyan-300 mb-4">${lvl.subtitle}</p>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-purple-500/30">
+                            <h2 class="font-display font-bold text-xs uppercase tracking-wider text-purple-300 mb-2">
+                                <i class="fa-solid fa-bullseye mr-1.5"></i>Tujuan Pembelajaran Misi:
+                            </h2>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                                ${lvl.objectives.map(obj => `<li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i><span>${obj}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </header>
+
+                    <!-- 2. Core Scientific Concepts -->
+                    <section class="space-y-5">
+                        ${lvl.learning.sections.map(sec => `
+                            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-white mb-3 flex items-center gap-2">
+                                    <span class="w-2 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-purple-500"></span>
+                                    ${sec.heading}
+                                </h3>
+                                <div class="text-sm text-slate-300 leading-relaxed">
+                                    ${sec.content}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </section>
+
+                    <!-- 3. Interactive / Visual Diagram -->
+                    <section>
+                        ${lvl.learning.diagramSVG}
+                    </section>
+
+                    <!-- 4. Real-World Application & 5. Summary -->
+                    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/40 to-slate-900/90 border border-cyan-500/30">
+                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-cyan-300 mb-2">
+                                <i class="fa-solid fa-earth-asia mr-1.5"></i>Penerapan Dalam Kehidupan Sehari-hari
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${lvl.learning.application}</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-purple-950/40 to-slate-900/90 border border-purple-500/30">
+                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-purple-300 mb-2">
+                                <i class="fa-solid fa-bookmark mr-1.5"></i>Ringkasan Inti Materi
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${lvl.learning.summary}</p>
+                        </div>
+                    </section>
+
+                    <!-- 6. Gatekeeper Unlock Control -> MULAI CHALLENGE -->
+                    <footer id="learning-gatekeeper" class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <label class="flex items-center gap-3 cursor-pointer select-none p-3 rounded-xl bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400 transition w-full sm:w-auto">
+                            <input 
+                                type="checkbox" 
+                                id="chk-understand-material" 
+                                ${lvlState.materialRead ? 'checked' : ''}
+                                onchange="toggleMaterialRead(${levelId}, this.checked)"
+                                class="w-5 h-5 rounded accent-cyan-500 cursor-pointer"
+                            />
+                            <span class="text-xs sm:text-sm text-slate-200 font-medium">
+                                Saya telah mempelajari dan memahami materi misi ini
+                            </span>
+                        </label>
+
+                        <button 
+                            id="btn-start-challenge"
+                            onclick="navigateTo('challenge', ${levelId})"
+                            ${lvlState.materialRead ? '' : 'disabled'}
+                            class="btn-futuristic w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-bold text-sm text-white flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-flask-vial"></i>
+                            MULAI CHALLENGE
+                        </button>
+                    </footer>
+                </article>
+            `;
+
+            // Also unlock automatically when user scrolls near bottom of page
+            if (!lvlState.materialRead) {
+                const onScrollUnlock = () => {
+                    if (currentView !== 'learning' || activeLevelId !== levelId) {
+                        window.removeEventListener('scroll', onScrollUnlock);
+                        return;
+                    }
+                    const scrolledToBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 80);
+                    if (scrolledToBottom) {
+                        toggleMaterialRead(levelId, true);
+                        const chk = document.getElementById('chk-understand-material');
+                        if (chk) chk.checked = true;
+                        window.removeEventListener('scroll', onScrollUnlock);
+                    }
+                };
+                window.addEventListener('scroll', onScrollUnlock);
+            }
+        }
+
+        function toggleMaterialRead(levelId, isRead) {
+            gameState.levels[levelId].materialRead = isRead;
+            saveProgress();
+            const btn = document.getElementById('btn-start-challenge');
+            if (btn) {
+                btn.disabled = !isRead;
+                if (isRead) SoundFX.click();
+            }
+        }
+
+        /* ==========================================================================
+           8. VIEW 3: ZONA 2 - GENETIC CHALLENGE ZONE (INTERACTIVE ARENA)
+           ========================================================================== */
+        function startLevelChallenge(levelId) {
+            activeLevelId = levelId;
+            challengeSession = {
+                qIndex: 0,
+                earnedPoints: 0,
+                answered: false
+            };
+            initQuestionState();
+            renderChallengeView();
+        }
+
+        function initQuestionState() {
+            const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+            const q = lvl.challenges[challengeSession.qIndex];
+            challengeSession.answered = false;
+            challengeSession.selectedOption = null;
+            challengeSession.selectedTF = null;
+            challengeSession.selectedReason = null;
+            challengeSession.matchingLeft = null;
+            challengeSession.matchedPairs = {};
+            challengeSession.catAssignments = {};
+            challengeSession.selectedChipId = null;
+            challengeSession.punnettPlacements = {};
+            challengeSession.selectedPunnettChipIdx = null;
+            challengeSession.usedPunnettChipIndices = [];
+
+            if (q.type === 'sequence') {
+                // Deterministic shuffled indices so it's always scrambled initially
+                const indices = q.steps.map((_, i) => i);
+                // Rotate/interleave shuffle
+                challengeSession.sequenceOrder = [2, 0, 4, 1, 3].filter(i => i < indices.length);
+            }
+        }
+
+        function renderChallengeView() {
+            const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+            const qTotal = lvl.challenges.length;
+            const q = lvl.challenges[challengeSession.qIndex];
+            const container = document.getElementById('app-container');
+            const progressPct = Math.round(((challengeSession.qIndex) / qTotal) * 100);
+
+            container.innerHTML = `
+                <!-- Top Challenge HUD -->
+                <div class="glass-panel rounded-2xl p-4 mb-6 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="navigateTo('learning', ${lvl.id})" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-300 font-medium flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-book-open"></i> Kembali ke Materi
+                        </button>
+                        <div>
+                            <div class="text-[11px] font-display text-purple-300 uppercase tracking-wider">ZONA 2: GENETIC CHALLENGE ZONE</div>
+                            <h2 class="font-display font-bold text-sm sm:text-base text-white">${lvl.code}: ${lvl.title}</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-purple-500/40 text-xs">
+                            <span class="text-slate-400">Tantangan:</span>
+                            <span class="font-display font-bold text-white ml-1">${challengeSession.qIndex + 1} / ${qTotal}</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-xs">
+                            <span class="text-slate-400">Skor Misi:</span>
+                            <span id="challenge-live-score" class="font-display font-bold text-cyan-300 ml-1">${challengeSession.earnedPoints}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden mb-6 border border-slate-800">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-500" style="width: ${progressPct}%"></div>
+                </div>
+
+                <!-- Question Interactive Stage -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-purple-500/30">
+                    <!-- Question Badges -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                            <i class="fa-solid fa-puzzle-piece mr-1.5"></i>${getChallengeTypeLabel(q.type)}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            ${q.isBonus ? `<span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold"><i class="fa-solid fa-bolt mr-1"></i>Tantangan Analisis (+Bonus Poin)</span>` : ''}
+                            <span class="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-bold">
+                                Bobot: ${q.points} Poin
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Question Prompt -->
+                    <h3 class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-6">
+                        ${q.type === 'true_false_reason' ? 'Evaluasi kebenaran pernyataan ilmiah berikut beserta alasan yang mendasarinya:' : q.question}
+                    </h3>
+
+                    <!-- Dynamic Interactive Body -->
+                    <div id="question-interactive-body">
+                        ${renderQuestionBody(q)}
+                    </div>
+
+                    <!-- Action / Submit Button -->
+                    <div id="question-submit-area" class="mt-6 pt-5 border-t border-slate-800 flex justify-end">
+                        <button onclick="evaluateCurrentQuestion()" class="btn-futuristic px-7 py-3 rounded-xl font-display font-bold text-sm text-white flex items-center gap-2">
+                            <i class="fa-solid fa-check-double"></i> VERIFIKASI JAWABAN
+                        </button>
+                    </div>
+
+                    <!-- Educational Feedback Box (Hidden until verified) -->
+                    <div id="question-feedback-box" class="hidden mt-6 p-5 rounded-2xl border"></div>
+                </div>
+            `;
+        }
+
+        function getChallengeTypeLabel(type) {
+            const labels = {
+                mcq_svg: "Analisis Visual & Pilihan Ganda",
+                matching: "Menjodohkan Pasangan Konsep",
+                categorize: "Klasifikasi & Pengelompokan",
+                true_false_reason: "Benar / Salah + Penalaran Ilmiah",
+                fill_blanks: "Melengkapi Paragraf Ilmiah",
+                case_choice: "Analisis Studi Kasus",
+                punnett: "Simulasi Tabel Punnett Interaktif",
+                label_diagram: "Pelabelan Anatomi Kromosom",
+                sequence: "Menyusun Urutan Proses Biologis",
+                find_error: "Audit & Deteksi Kesalahan Konsep",
+                final_decision: "Simulasi Keputusan Kepala Lab"
+            };
+            return labels[type] || "Tantangan Genetika";
+        }
+
+        /* ==========================================================================
+           9. RENDERERS FOR EACH INTERACTIVE QUESTION TYPE
+           ========================================================================== */
+        function renderQuestionBody(q) {
+            /* 1. MCQ WITH SVG OR CASE CHOICE OR FINAL DECISION */
+            if (q.type === 'mcq_svg' || q.type === 'case_choice' || q.type === 'final_decision') {
+                return `
+                    ${q.svg ? `<div class="mb-6">${q.svg}</div>` : ''}
+                    <div class="space-y-3">
+                        ${q.options.map((opt, idx) => {
+                            const letter = String.fromCharCode(65 + idx);
+                            const isSelected = challengeSession.selectedOption === idx;
+                            return `
+                                <button 
+                                    type="button"
+                                    onclick="selectMCQOption(${idx})"
+                                    class="w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ${isSelected ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/10' : 'bg-slate-900/75 border-slate-700/80 hover:border-cyan-500/50 text-slate-300'}">
+                                    <span class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center font-display font-bold text-xs ${isSelected ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-cyan-300'}">
+                                        ${letter}
+                                    </span>
+                                    <span class="text-sm leading-relaxed pt-1">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            /* 2. MATCHING PAIRS (CLICK LEFT THEN CLICK RIGHT) */
+            if (q.type === 'matching') {
+                // Deterministic shuffled right column
+                const rightItems = q.pairs.map((p, idx) => ({ text: p.right, origIdx: idx }));
+                const order = [2, 0, 3, 1].filter(i => i < rightItems.length);
+                const shuffledRight = order.map(i => rightItems[i]);
+
+                return `
+                    <p class="text-xs text-cyan-300 mb-4"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik satu kartu istilah di sebelah kiri, lalu klik pasangan definisinya di sebelah kanan.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Left Column -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-display text-purple-300 uppercase tracking-wider mb-1">Istilah / Genotipe</div>
+                            ${q.pairs.map((p, idx) => {
+                                const isActive = challengeSession.matchingLeft === p.left;
+                                const pairedRight = challengeSession.matchedPairs[p.left];
+                                return `
+                                    <button 
+                                        type="button"
+                                        onclick="selectMatchingLeft('${escapeAttr(p.left)}')"
+                                        class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-2 ${isActive ? 'bg-purple-600/30 border-purple-400 text-white ring-2 ring-purple-400/50' : pairedRight ? 'bg-cyan-950/50 border-cyan-500/60 text-cyan-200' : 'bg-slate-900/80 border-slate-700 hover:border-purple-400/50 text-slate-200'}">
+                                        <span class="font-bold text-sm">${p.left}</span>
+                                        ${pairedRight ? `<span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300"><i class="fa-solid fa-link mr-1"></i>Terpasang</span>` : `<i class="fa-solid fa-circle-dot text-slate-600 text-xs"></i>`}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-display text-cyan-300 uppercase tracking-wider mb-1">Deskripsi / Fenotipe</div>
+                            ${shuffledRight.map(r => {
+                                const matchedLeftKey = Object.keys(challengeSession.matchedPairs).find(k => challengeSession.matchedPairs[k] === r.text);
+                                return `
+                                    <button 
+                                        type="button"
+                                        onclick="selectMatchingRight('${escapeAttr(r.text)}')"
+                                        class="w-full text-left p-3.5 rounded-xl border transition ${matchedLeftKey ? 'bg-cyan-950/50 border-cyan-500/60 text-cyan-100' : 'bg-slate-900/80 border-slate-700 hover:border-cyan-400/50 text-slate-300'}">
+                                        ${matchedLeftKey ? `<div class="text-[11px] font-bold text-purple-300 mb-1"><i class="fa-solid fa-link mr-1"></i>Dipasangkan dengan: ${matchedLeftKey}</div>` : ''}
+                                        <div class="text-xs sm:text-sm leading-snug">${r.text}</div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            /* 3. CATEGORIZE (DRAG & DROP + CLICK TO ASSIGN FOR MOBILE/DESKTOP) */
+            if (q.type === 'categorize') {
+                const unassigned = q.items.filter(it => !challengeSession.catAssignments[it.id]);
+                return `
+                    <p class="text-xs text-cyan-300 mb-3"><i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Seret (Drag & Drop) kartu sampel ke kotak kategori yang sesuai, atau klik kartu lalu klik kotak kategori tujuan.</p>
+                    
+                    <!-- Unassigned Pool -->
+                    <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 mb-5 min-h-[76px]">
+                        <div class="text-[11px] font-display text-slate-400 uppercase mb-2">Bank Kartu Sampel (${unassigned.length} tersisa):</div>
+                        <div class="flex flex-wrap gap-2.5">
+                            ${unassigned.length === 0 ? `<span class="text-xs text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Semua kartu telah ditempatkan ke kategori!</span>` : ''}
+                            ${unassigned.map(it => {
+                                const isSel = challengeSession.selectedChipId === it.id;
+                                return `
+                                    <div 
+                                        draggable="true"
+                                        ondragstart="handleCatDragStart(event, '${it.id}')"
+                                        onclick="selectCatChip('${it.id}')"
+                                        class="drag-chip px-3.5 py-2 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs sm:text-sm text-white font-medium shadow ${isSel ? 'selected-chip' : ''}">
+                                        <i class="fa-solid fa-grip-vertical text-slate-500 mr-1.5"></i>${it.text}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Category Drop Buckets -->
+                    <div class="grid grid-cols-1 md:grid-cols-${q.categories.length} gap-4">
+                        ${q.categories.map(cat => {
+                            const assignedItems = q.items.filter(it => challengeSession.catAssignments[it.id] === cat.id);
+                            return `
+                                <div 
+                                    ondragover="handleDragOver(event)"
+                                    ondragleave="handleDragLeave(event)"
+                                    ondrop="handleCatDrop(event, '${cat.id}')"
+                                    onclick="assignSelectedChipToCat('${cat.id}')"
+                                    class="drop-zone p-4 rounded-2xl bg-slate-900/75 border-2 border-dashed border-slate-700 hover:border-cyan-400/60 min-h-[160px] flex flex-col cursor-pointer">
+                                    <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-slate-800">
+                                        <i class="fa-solid ${cat.icon} text-cyan-400"></i>
+                                        <span class="font-display font-bold text-xs sm:text-sm text-white">${cat.label}</span>
+                                    </div>
+                                    <div class="space-y-2 flex-grow">
+                                        ${assignedItems.length === 0 ? `<div class="text-xs text-slate-500 italic py-4 text-center">Letakkan kartu di sini</div>` : ''}
+                                        ${assignedItems.map(it => `
+                                            <div class="px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-xs text-cyan-100 flex items-center justify-between gap-2">
+                                                <span>${it.text}</span>
+                                                <button type="button" onclick="event.stopPropagation(); removeCatAssignment('${it.id}')" title="Keluarkan" class="text-slate-400 hover:text-rose-400 px-1">
+                                                    <i class="fa-solid fa-xmark"></i>
+                                                </button>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            /* 4. TRUE / FALSE + SCIENTIFIC REASON */
+            if (q.type === 'true_false_reason') {
+                return `
+                    <div class="p-5 rounded-2xl bg-slate-950/90 border border-purple-500/40 text-base text-cyan-100 font-medium italic mb-6">
+                        ${q.statement}
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="text-xs font-display text-slate-400 uppercase mb-2.5">Langkah 1: Tentukan Nilai Kebenaran Pernyataan</div>
+                        <div class="grid grid-cols-2 gap-3 max-w-md">
+                            <button type="button" onclick="selectTFValue(true)" class="p-3.5 rounded-xl border font-display font-bold text-sm transition flex items-center justify-center gap-2 ${challengeSession.selectedTF === true ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-emerald-500/50'}">
+                                <i class="fa-solid fa-circle-check"></i> BENAR
+                            </button>
+                            <button type="button" onclick="selectTFValue(false)" class="p-3.5 rounded-xl border font-display font-bold text-sm transition flex items-center justify-center gap-2 ${challengeSession.selectedTF === false ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-rose-500/50'}">
+                                <i class="fa-solid fa-circle-xmark"></i> SALAH
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-xs font-display text-slate-400 uppercase mb-2.5">Langkah 2: Pilih Alasan Ilmiah yang Mendukung Keputusan Anda</div>
+                        <div class="space-y-2.5">
+                            ${q.reasons.map((r, idx) => `
+                                <button type="button" onclick="selectTFReason(${idx})" class="w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ${challengeSession.selectedReason === idx ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:border-cyan-500/40'}">
+                                    <span class="font-display font-bold text-xs text-cyan-400 mt-0.5">${idx + 1}.</span>
+                                    <span>${r}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            /* 5. FILL IN THE BLANKS (INLINE SELECT DROPDOWNS) */
+            if (q.type === 'fill_blanks') {
+                return `
+                    <div class="p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 text-sm sm:text-base leading-loose text-slate-200">
+                        ${q.segments.map(seg => {
+                            if (typeof seg === 'string') return `<span>${seg}</span>`;
+                            return `
+                                <select id="blank-${seg.id}" class="mx-1 px-3 py-1 rounded-lg bg-slate-900 border border-cyan-400/60 text-cyan-300 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                                    <option value="">-- pilih istilah --</option>
+                                    ${seg.options.map(opt => `<option value="${escapeAttr(opt)}">${opt}</option>`).join('')}
+                                </select>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            /* 6. PUNNETT SQUARE INTERACTIVE (DRAG & DROP OR CLICK-TO-PLACE) */
+            if (q.type === 'punnett') {
+                return `
+                    <p class="text-xs text-cyan-300 mb-4"><i class="fa-solid fa-table-cells mr-1"></i>Seret (atau klik) keping genotipe zigot di bawah ke dalam 4 sel keturunan pada Tabel Punnett.</p>
+                    
+                    <!-- Chip Tray -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 mb-6">
+                        ${q.chips.map((chip, idx) => {
+                            const isUsed = challengeSession.usedPunnettChipIndices.includes(idx);
+                            const isSel = challengeSession.selectedPunnettChipIdx === idx;
+                            return `
+                                <button 
+                                    type="button"
+                                    draggable="${!isUsed}"
+                                    ondragstart="handlePunnettDragStart(event, ${idx})"
+                                    onclick="selectPunnettChip(${idx})"
+                                    ${isUsed ? 'disabled' : ''}
+                                    class="drag-chip px-5 py-2.5 rounded-xl font-display font-bold text-sm border transition ${isUsed ? 'bg-slate-900/40 border-slate-800 text-slate-600 cursor-not-allowed' : isSel ? 'selected-chip text-cyan-200' : 'bg-purple-600/25 border-purple-400/50 text-white hover:border-cyan-400'}">
+                                    ${chip}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Punnett Grid -->
+                    <div class="max-w-sm mx-auto grid grid-cols-3 gap-2 text-center">
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-400 flex items-center justify-center">
+                            Gamet ♂ \ ♀
+                        </div>
+                        ${q.gametesTop.map(g => `
+                            <div class="p-3 rounded-xl bg-purple-900/50 border border-purple-500/40 font-display font-bold text-base text-purple-200">
+                                ${g}
+                            </div>
+                        `).join('')}
+
+                        ${q.gametesLeft.map((gLeft, rIdx) => `
+                            <div class="p-3 rounded-xl bg-cyan-900/50 border border-cyan-500/40 font-display font-bold text-base text-cyan-200 flex items-center justify-center">
+                                ${gLeft}
+                            </div>
+                            ${q.gametesTop.map((_, cIdx) => {
+                                const cellId = `c${rIdx}${cIdx}`;
+                                const placed = challengeSession.punnettPlacements[cellId];
+                                return `
+                                    <div 
+                                        ondragover="handleDragOver(event)"
+                                        ondragleave="handleDragLeave(event)"
+                                        ondrop="handlePunnettDrop(event, '${cellId}')"
+                                        onclick="placeSelectedPunnettChip('${cellId}')"
+                                        class="drop-zone h-16 rounded-xl border-2 border-dashed flex items-center justify-center cursor-pointer transition ${placed ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-slate-950/80 border-slate-700 hover:border-cyan-400/60 text-slate-500'}">
+                                        ${placed 
+                                            ? `<div class="flex items-center gap-2">
+                                                <span class="font-display font-bold text-base text-cyan-200">${placed.val}</span>
+                                                <button type="button" onclick="event.stopPropagation(); clearPunnettCell('${cellId}')" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-xmark"></i></button>
+                                               </div>`
+                                            : `<span class="text-[11px]">Sel ${rIdx+1},${cIdx+1}</span>`
+                                        }
+                                    </div>
+                                `;
+                            }).join('')}
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            /* 7. LABEL DIAGRAM (CHROMOSOME ANATOMY) */
+            if (q.type === 'label_diagram') {
+                return `
+                    <div class="mb-6">${q.svg}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${q.pins.map(pin => `
+                            <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-700 flex items-center justify-between gap-3">
+                                <span class="font-display font-bold text-sm text-cyan-300">Label Nomor [${pin.num}]:</span>
+                                <select id="pin-select-${pin.num}" class="px-3 py-2 rounded-lg bg-slate-950 border border-cyan-500/40 text-xs sm:text-sm text-white focus:outline-none">
+                                    <option value="">-- Pilih Bagian --</option>
+                                    ${pin.options.map(opt => `<option value="${escapeAttr(opt)}">${opt}</option>`).join('')}
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            /* 8. SEQUENCE REORDERING */
+            if (q.type === 'sequence') {
+                return `
+                    <p class="text-xs text-cyan-300 mb-3"><i class="fa-solid fa-arrow-down-1-9 mr-1"></i>Gunakan tombol panah naik/turun untuk menyusun tahapan dari urutan ke-1 (paling awal) hingga ke-5 (paling akhir).</p>
+                    <div class="space-y-2.5">
+                        ${challengeSession.sequenceOrder.map((stepOrigIdx, posIdx) => `
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-purple-600/30 border border-purple-400/50 text-purple-200 font-display font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                        #${posIdx + 1}
+                                    </span>
+                                    <span class="text-xs sm:text-sm text-slate-200">${q.steps[stepOrigIdx]}</span>
+                                </div>
+                                <div class="flex items-center gap-1 flex-shrink-0">
+                                    <button type="button" onclick="moveSequenceItem(${posIdx}, -1)" ${posIdx === 0 ? 'disabled' : ''} class="p-2 rounded-lg bg-slate-800 hover:bg-cyan-600/40 disabled:opacity-30 text-cyan-300 text-xs">
+                                        <i class="fa-solid fa-chevron-up"></i>
+                                    </button>
+                                    <button type="button" onclick="moveSequenceItem(${posIdx}, 1)" ${posIdx === challengeSession.sequenceOrder.length - 1 ? 'disabled' : ''} class="p-2 rounded-lg bg-slate-800 hover:bg-cyan-600/40 disabled:opacity-30 text-cyan-300 text-xs">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            /* 9. FIND ERROR IN SCIENTIFIC REPORT */
+            if (q.type === 'find_error') {
+                return `
+                    <div class="space-y-3">
+                        ${q.statements.map((st, idx) => {
+                            const isSel = challengeSession.selectedOption === idx;
+                            return `
+                                <button type="button" onclick="selectMCQOption(${idx})" class="w-full text-left p-4 rounded-2xl border transition flex items-start gap-3 ${isSel ? 'bg-rose-500/20 border-rose-400 text-white' : 'bg-slate-900/80 border-slate-700 hover:border-rose-400/50 text-slate-300'}">
+                                    <i class="fa-solid fa-bug mt-1 ${isSel ? 'text-rose-400' : 'text-slate-500'}"></i>
+                                    <span class="text-sm leading-relaxed">${st}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            return '';
+        }
+
+        /* ==========================================================================
+           10. INTERACTION EVENT HANDLERS FOR ALL QUESTION MECHANICS
+           ========================================================================== */
+        function selectMCQOption(idx) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.selectedOption = idx;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        function selectTFValue(val) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.selectedTF = val;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        function selectTFReason(idx) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.selectedReason = idx;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        function selectMatchingLeft(leftKey) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.matchingLeft = (challengeSession.matchingLeft === leftKey) ? null : leftKey;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        function selectMatchingRight(rightVal) {
+            if (challengeSession.answered) return;
+            if (!challengeSession.matchingLeft) {
+                SoundFX.wrong();
+                return;
+            }
+            SoundFX.click();
+            // Unbind any previous left key that used this rightVal
+            Object.keys(challengeSession.matchedPairs).forEach(k => {
+                if (challengeSession.matchedPairs[k] === rightVal) delete challengeSession.matchedPairs[k];
+            });
+            challengeSession.matchedPairs[challengeSession.matchingLeft] = rightVal;
+            challengeSession.matchingLeft = null;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        // Categorize Drag & Click Handlers
+        let draggedCatItemId = null;
+        function handleCatDragStart(e, itemId) {
+            draggedCatItemId = itemId;
+            e.dataTransfer.setData('text/plain', itemId);
+        }
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+        function handleCatDrop(e, catId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (challengeSession.answered) return;
+            const id = e.dataTransfer.getData('text/plain') || draggedCatItemId;
+            if (id) {
+                SoundFX.click();
+                challengeSession.catAssignments[id] = catId;
+                challengeSession.selectedChipId = null;
+                document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                    LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+                );
+            }
+        }
+        function selectCatChip(itemId) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.selectedChipId = (challengeSession.selectedChipId === itemId) ? null : itemId;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+        function assignSelectedChipToCat(catId) {
+            if (challengeSession.answered || !challengeSession.selectedChipId) return;
+            SoundFX.click();
+            challengeSession.catAssignments[challengeSession.selectedChipId] = catId;
+            challengeSession.selectedChipId = null;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+        function removeCatAssignment(itemId) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            delete challengeSession.catAssignments[itemId];
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        // Punnett Drag & Click Handlers
+        let draggedPunnettChipIdx = null;
+        function handlePunnettDragStart(e, chipIdx) {
+            draggedPunnettChipIdx = chipIdx;
+            e.dataTransfer.setData('text/plain', String(chipIdx));
+        }
+        function selectPunnettChip(chipIdx) {
+            if (challengeSession.answered) return;
+            SoundFX.click();
+            challengeSession.selectedPunnettChipIdx = (challengeSession.selectedPunnettChipIdx === chipIdx) ? null : chipIdx;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+        function handlePunnettDrop(e, cellId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (challengeSession.answered) return;
+            const rawIdx = e.dataTransfer.getData('text/plain');
+            const chipIdx = rawIdx !== '' ? parseInt(rawIdx, 10) : draggedPunnettChipIdx;
+            if (chipIdx !== null && !isNaN(chipIdx)) {
+                applyPunnettChipToCell(chipIdx, cellId);
+            }
+        }
+        function placeSelectedPunnettChip(cellId) {
+            if (challengeSession.answered || challengeSession.selectedPunnettChipIdx === null) return;
+            applyPunnettChipToCell(challengeSession.selectedPunnettChipIdx, cellId);
+        }
+        function applyPunnettChipToCell(chipIdx, cellId) {
+            const q = LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex];
+            if (challengeSession.usedPunnettChipIndices.includes(chipIdx)) return;
+            // Free previous chip in that cell if occupied
+            if (challengeSession.punnettPlacements[cellId]) {
+                const oldIdx = challengeSession.punnettPlacements[cellId].chipIdx;
+                challengeSession.usedPunnettChipIndices = challengeSession.usedPunnettChipIndices.filter(i => i !== oldIdx);
+            }
+            SoundFX.click();
+            challengeSession.punnettPlacements[cellId] = { chipIdx, val: q.chips[chipIdx] };
+            challengeSession.usedPunnettChipIndices.push(chipIdx);
+            challengeSession.selectedPunnettChipIdx = null;
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(q);
+        }
+        function clearPunnettCell(cellId) {
+            if (challengeSession.answered) return;
+            const q = LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex];
+            if (challengeSession.punnettPlacements[cellId]) {
+                const oldIdx = challengeSession.punnettPlacements[cellId].chipIdx;
+                challengeSession.usedPunnettChipIndices = challengeSession.usedPunnettChipIndices.filter(i => i !== oldIdx);
+                delete challengeSession.punnettPlacements[cellId];
+                SoundFX.click();
+                document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(q);
+            }
+        }
+
+        // Sequence Reordering Handler
+        function moveSequenceItem(posIdx, direction) {
+            if (challengeSession.answered) return;
+            const newIdx = posIdx + direction;
+            if (newIdx < 0 || newIdx >= challengeSession.sequenceOrder.length) return;
+            SoundFX.click();
+            const arr = challengeSession.sequenceOrder;
+            [arr[posIdx], arr[newIdx]] = [arr[newIdx], arr[posIdx]];
+            document.getElementById('question-interactive-body').innerHTML = renderQuestionBody(
+                LEVELS_DATA.find(l => l.id === activeLevelId).challenges[challengeSession.qIndex]
+            );
+        }
+
+        /* ==========================================================================
+           11. EVALUATION ENGINE & EDUCATIONAL FEEDBACK
+           ========================================================================== */
+        function evaluateCurrentQuestion() {
+            if (challengeSession.answered) return;
+            const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+            const q = lvl.challenges[challengeSession.qIndex];
+
+            let isCorrect = false;
+            let incompleteMsg = null;
+
+            if (q.type === 'mcq_svg' || q.type === 'case_choice' || q.type === 'final_decision') {
+                if (challengeSession.selectedOption === null) {
+                    incompleteMsg = "Silakan pilih salah satu opsi jawaban terlebih dahulu.";
+                } else {
+                    isCorrect = challengeSession.selectedOption === q.correctIndex;
+                }
+            } else if (q.type === 'find_error') {
+                if (challengeSession.selectedOption === null) {
+                    incompleteMsg = "Silakan klik pernyataan yang menurut Anda mengandung kesalahan konsep.";
+                } else {
+                    isCorrect = challengeSession.selectedOption === q.errorIndex;
+                }
+            } else if (q.type === 'matching') {
+                if (Object.keys(challengeSession.matchedPairs).length < q.pairs.length) {
+                    incompleteMsg = "Harap pasangkan seluruh 4 istilah di kolom kiri dengan definisi di kolom kanan.";
+                } else {
+                    isCorrect = q.pairs.every(p => challengeSession.matchedPairs[p.left] === p.right);
+                }
+            } else if (q.type === 'categorize') {
+                if (Object.keys(challengeSession.catAssignments).length < q.items.length) {
+                    incompleteMsg = "Harap tempatkan seluruh 6 kartu sampel ke dalam kotak kategori terlebih dahulu.";
+                } else {
+                    isCorrect = q.items.every(it => challengeSession.catAssignments[it.id] === it.category);
+                }
+            } else if (q.type === 'true_false_reason') {
+                if (challengeSession.selectedTF === null || challengeSession.selectedReason === null) {
+                    incompleteMsg = "Harap tentukan pilihan BENAR/SALAH sekaligus alasan ilmiahnya.";
+                } else {
+                    isCorrect = (challengeSession.selectedTF === q.isTrue) && (challengeSession.selectedReason === q.correctReasonIndex);
+                }
+            } else if (q.type === 'fill_blanks') {
+                const blanks = q.segments.filter(s => typeof s === 'object');
+                const values = blanks.map(b => {
+                    const el = document.getElementById(`blank-${b.id}`);
+                    return el ? el.value : '';
+                });
+                if (values.some(v => v === '')) {
+                    incompleteMsg = "Harap isi semua bagian rumpang pada paragraf sebelum melakukan verifikasi.";
+                } else {
+                    isCorrect = blanks.every((b, i) => values[i] === b.answer);
+                }
+            } else if (q.type === 'punnett') {
+                if (Object.keys(challengeSession.punnettPlacements).length < q.cells.length) {
+                    incompleteMsg = "Harap isi keempat sel keturunan pada Tabel Punnett terlebih dahulu.";
+                } else {
+                    isCorrect = q.cells.every(c => challengeSession.punnettPlacements[c.id]?.val === c.expected);
+                }
+            } else if (q.type === 'label_diagram') {
+                const chosen = q.pins.map(p => {
+                    const el = document.getElementById(`pin-select-${p.num}`);
+                    return el ? el.value : '';
+                });
+                if (chosen.some(v => v === '')) {
+                    incompleteMsg = "Harap pilih label anatomi kromosom untuk semua nomor [1] sampai [4].";
+                } else {
+                    isCorrect = q.pins.every((p, i) => chosen[i] === p.answer);
+                }
+            } else if (q.type === 'sequence') {
+                isCorrect = challengeSession.sequenceOrder.every((origIdx, posIdx) => origIdx === posIdx);
+            }
+
+            if (incompleteMsg) {
+                SoundFX.wrong();
+                showDialog({
+                    title: "Data Eksperimen Belum Lengkap",
+                    message: incompleteMsg,
+                    confirmText: "Lengkapi Sekarang"
+                });
+                return;
+            }
+
+            challengeSession.answered = true;
+            if (isCorrect) {
+                SoundFX.correct();
+                challengeSession.earnedPoints += q.points;
+                document.getElementById('challenge-live-score').textContent = challengeSession.earnedPoints;
+            } else {
+                SoundFX.wrong();
+            }
+
+            // Disable inputs after evaluation
+            document.querySelectorAll('#question-interactive-body select, #question-interactive-body button').forEach(el => {
+                el.disabled = true;
+            });
+
+            const submitArea = document.getElementById('question-submit-area');
+            submitArea.classList.add('hidden');
+
+            const isLastQuestion = challengeSession.qIndex === lvl.challenges.length - 1;
+            const fbBox = document.getElementById('question-feedback-box');
+            fbBox.classList.remove('hidden');
+            fbBox.className = `mt-6 p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-950/40 border-emerald-500/50' : 'bg-rose-950/40 border-rose-500/50'}`;
+
+            fbBox.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg ${isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <h4 class="font-display font-bold text-sm sm:text-base ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                                ${isCorrect ? `ANALISIS TEPAT! (+${q.points} Poin)` : 'KURANG TEPAT — PERHATIKAN PEMBAHASAN ILMIAH'}
+                            </h4>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                            ${q.explanation}
+                        </p>
+                        <div class="flex justify-end">
+                            <button onclick="${isLastQuestion ? 'completeCurrentLevel()' : 'nextChallengeQuestion()'}" class="btn-futuristic px-6 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-white flex items-center gap-2">
+                                ${isLastQuestion ? '<i class="fa-solid fa-trophy"></i> SELESAIKAN MISI' : 'TANTANGAN BERIKUTNYA <i class="fa-solid fa-arrow-right"></i>'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextChallengeQuestion() {
+            SoundFX.click();
+            challengeSession.qIndex++;
+            initQuestionState();
+            renderChallengeView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function completeCurrentLevel() {
+            SoundFX.levelUp();
+            const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+            const score = Math.min(100, challengeSession.earnedPoints);
+            const stars = score >= 90 ? 3 : score >= 65 ? 2 : 1;
+
+            // Save best score & unlock next level
+            const prev = gameState.levels[lvl.id];
+            gameState.levels[lvl.id] = {
+                completed: true,
+                score: Math.max(prev.score || 0, score),
+                stars: Math.max(prev.stars || 0, stars),
+                materialRead: true
+            };
+
+            if (lvl.id < LEVELS_DATA.length && gameState.unlockedLevel <= lvl.id) {
+                gameState.unlockedLevel = lvl.id + 1;
+            }
+            saveProgress();
+
+            const container = document.getElementById('app-container');
+            const isFinalLevel = lvl.id === LEVELS_DATA.length;
+
+            container.innerHTML = `
+                <div class="glass-panel rounded-3xl p-8 sm:p-10 max-w-2xl mx-auto text-center border border-cyan-500/40 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-600/10 to-cyan-500/10 pointer-events-none"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-400 to-purple-600 mx-auto flex items-center justify-center text-3xl text-white shadow-xl shadow-cyan-500/30 mb-4 animate-float">
+                            <i class="fa-solid ${lvl.badgeIcon}"></i>
+                        </div>
+
+                        <span class="px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-display font-bold text-xs">
+                            ${lvl.code} BERHASIL DISELESAIKAN!
+                        </span>
+
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-3 mb-1">${lvl.title}</h2>
+                        <p class="text-sm text-purple-300 mb-6">Lencana Terbuka: <strong class="text-cyan-300">${lvl.badgeName}</strong></p>
+
+                        <!-- Stars Display -->
+                        <div class="flex justify-center gap-3 mb-6">
+                            ${[1, 2, 3].map(s => `
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900/90 border ${s <= stars ? 'border-amber-400/60 text-amber-400' : 'border-slate-800 text-slate-700'} flex items-center justify-center text-xl shadow">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Score Summary Box -->
+                        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+                            <div class="p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                                <div class="text-xs text-slate-400">Skor Misi Ini</div>
+                                <div class="font-display font-black text-2xl text-cyan-300 mt-1">${score} / 100</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                                <div class="text-xs text-slate-400">Total Skor Akumulasi</div>
+                                <div class="font-display font-black text-2xl text-purple-300 mt-1">${getTotalScore()}</div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button onclick="navigateTo('home')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-slate-200 transition">
+                                <i class="fa-solid fa-grid-2 mr-1.5"></i>Peta Misi
+                            </button>
+                            <button onclick="navigateTo('challenge', ${lvl.id})" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-sm font-semibold text-cyan-300 transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i>Ulangi Misi
+                            </button>
+                            ${isFinalLevel 
+                                ? `<button onclick="navigateTo('results')" class="w-full sm:w-auto btn-futuristic px-6 py-3 rounded-xl font-display font-bold text-sm text-white flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-certificate"></i> LIHAT HASIL & SERTIFIKAT
+                                   </button>`
+                                : `<button onclick="navigateTo('learning', ${lvl.id + 1})" class="w-full sm:w-auto btn-futuristic px-6 py-3 rounded-xl font-display font-bold text-sm text-white flex items-center justify-center gap-2">
+                                    LANJUT MISI 0${lvl.id + 1} <i class="fa-solid fa-arrow-right"></i>
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           12. VIEW 4: FINAL RESULTS & PRINTABLE DIGITAL CERTIFICATE
+           ========================================================================== */
+        function renderResultsView() {
+            const container = document.getElementById('app-container');
+            const totalScore = getTotalScore();
+            const maxPossible = LEVELS_DATA.length * 100;
+            const avgPercent = Math.round((totalScore / maxPossible) * 100);
+            const achievement = getAchievementCategory(avgPercent);
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const certSerial = `GDC-${new Date().getFullYear()}-${String(totalScore).padStart(3, '0')}-${LEVELS_DATA.length}X`;
+
+            container.innerHTML = `
+                <div class="space-y-8">
+                    <!-- Top Action Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+                        <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-300 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-arrow-left text-cyan-400"></i> Kembali ke Beranda
+                        </button>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="window.print()" class="btn-futuristic px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-white flex items-center gap-2">
+                                <i class="fa-solid fa-print"></i> Cetak / Simpan Sertifikat PDF
+                            </button>
+                            <button onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-950/60 border border-slate-700 text-xs sm:text-sm text-slate-300 hover:text-rose-300 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-rotate-left"></i> Ulangi Permainan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Performance Breakdown Card -->
+                    <section class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/30 no-print">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-7 space-y-3">
+                                <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-display font-bold text-xs">
+                                    LAPORAN EVALUASI AKHIR PENELITI
+                                </span>
+                                <h2 class="font-display font-black text-2xl sm:text-3xl text-white">
+                                    Predikat: <span class="${achievement.color}">${achievement.title}</span>
+                                </h2>
+                                <p class="text-sm text-slate-300 leading-relaxed">${achievement.desc}</p>
+
+                                <div class="grid grid-cols-3 gap-3 pt-2">
+                                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                                        <div class="text-[11px] text-slate-400">Total Skor</div>
+                                        <div class="font-display font-black text-xl sm:text-2xl text-cyan-300">${totalScore} <span class="text-xs text-slate-500">/ ${maxPossible}</span></div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                                        <div class="text-[11px] text-slate-400">Keberhasilan</div>
+                                        <div class="font-display font-black text-xl sm:text-2xl text-purple-300">${avgPercent}%</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-emerald-500/30">
+                                        <div class="text-[11px] text-slate-400">Total Bintang</div>
+                                        <div class="font-display font-black text-xl sm:text-2xl text-amber-400">
+                                            ${Object.values(gameState.levels).reduce((a, b) => a + b.stars, 0)} / 18
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Per-Level Score Table -->
+                            <div class="lg:col-span-5 bg-slate-950/80 rounded-2xl p-4 border border-slate-800 space-y-2">
+                                <div class="text-xs font-display font-bold text-slate-400 uppercase mb-2">Rincian Skor Per Misi</div>
+                                ${LEVELS_DATA.map(lvl => {
+                                    const st = gameState.levels[lvl.id];
+                                    return `
+                                        <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-900 last:border-none">
+                                            <span class="text-slate-300 truncate pr-2">${lvl.code}: ${lvl.title}</span>
+                                            <span class="font-display font-bold text-cyan-300 flex-shrink-0">${st.score} pts</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Digital Certificate Card (Printable) -->
+                    <section id="certificate-printable" class="rounded-3xl p-6 sm:p-12 bg-gradient-to-br from-[#090f24] via-[#0d1530] to-[#130d2e] border-2 border-cyan-400/60 shadow-2xl relative overflow-hidden">
+                        <!-- Corner Futuristic Accents -->
+                        <div class="absolute top-0 left-0 w-24 h-24 border-t-4 border-l-4 border-cyan-400 rounded-tl-3xl pointer-events-none"></div>
+                        <div class="absolute top-0 right-0 w-24 h-24 border-t-4 border-r-4 border-purple-500 rounded-tr-3xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 border-b-4 border-l-4 border-purple-500 rounded-bl-3xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 right-0 w-24 h-24 border-b-4 border-r-4 border-cyan-400 rounded-br-3xl pointer-events-none"></div>
+
+                        <div class="text-center max-w-3xl mx-auto relative z-10 space-y-5">
+                            <div class="flex justify-center items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-white text-xl shadow-lg">
+                                    <i class="fa-solid fa-dna"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-display font-black text-sm sm:text-base tracking-widest text-cyan-300">GENETIC DECISION CHALLENGE</div>
+                                    <div class="text-[11px] text-slate-400 tracking-wider uppercase">Virtual Genetics Research Academy</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <h1 class="font-display font-black text-2xl sm:text-4xl tracking-wider text-white uppercase">
+                                    SERTIFIKAT PENGHARGAAN
+                                </h1>
+                                <p class="text-xs sm:text-sm text-purple-300 mt-1">Diberikan secara resmi kepada peneliti:</p>
+                            </div>
+
+                            <div class="py-3 border-y border-cyan-500/30">
+                                <div class="font-display font-black text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-purple-300">
+                                    ${escapeHTML(gameState.playerName || 'Peneliti Genetika')}
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                                Telah berhasil menuntaskan seluruh 6 Misi Eksplorasi & Simulasi Laboratorium Genetika (Struktur DNA & Kromosom, Hukum Mendel, Tabel Punnett, Kariotipe Manusia, Mutasi Genetik, serta Pengambilan Keputusan Ilmiah) dengan capaian skor akhir <strong class="text-cyan-300">${avgPercent}% (${totalScore}/${maxPossible} poin)</strong> dan meraih kualifikasi:
+                            </p>
+
+                            <div class="inline-block px-6 py-2.5 rounded-2xl bg-gradient-to-r ${achievement.badgeBg} text-white font-display font-extrabold text-base sm:text-xl tracking-wide shadow-lg">
+                                <i class="fa-solid fa-award mr-2"></i>${achievement.title.toUpperCase()}
+                            </div>
+
+                            <!-- Badges Strip -->
+                            <div class="flex flex-wrap justify-center gap-2 pt-2">
+                                ${LEVELS_DATA.map(l => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-[11px] text-cyan-200">
+                                        <i class="fa-solid ${l.badgeIcon} text-purple-400 mr-1"></i>${l.badgeName}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Footer Signatures & Serial -->
+                            <div class="pt-6 mt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                                <div class="text-center sm:text-left">
+                                    <div>Tanggal Penerbitan: <strong class="text-slate-200">${todayStr}</strong></div>
+                                    <div>ID Sertifikat: <code class="text-cyan-300">${certSerial}</code></div>
+                                </div>
+                                <div class="text-center sm:text-right">
+                                    <div class="font-display font-bold text-cyan-300">SISTEM OTORISASI LAB GENETIKA</div>
+                                    <div class="text-[11px] text-slate-500">Terverifikasi Secara Digital</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           13. SECURITY / STRING ESCAPE HELPERS & INITIALIZATION
+           ========================================================================== */
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        window.onload = function() {
+            loadProgress();
+            renderHomeView();
+        };
+    </script>
+</body>
+</html>
